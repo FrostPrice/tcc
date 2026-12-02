@@ -1,0 +1,36 @@
+{
+    "schemaVersion": "1.0",
+    "captureKind": "tracked_xr_stereo_screencap_marker",
+    "variantId": "spark_splatfacto_big_visual_full_pose_v01",
+    "representationVariantId": "splatfacto_big_v01",
+    "referencePoseId": "ns_poster_test_frame_00001",
+    "referenceFrame": "./images/frame_00001.png",
+    "completedAtUtc": "2026-10-02T23:12:40.4025425Z",
+    "alignmentMode": "FullPoseOnce",
+    "representationGaussianCount": 470962,
+    "targetPosition": {
+        "x": 0.0,
+        "y": 1.600000023841858,
+        "z": 0.0
+    },
+    "observedPosition": {
+        "x": -0.0002340078353881836,
+        "y": 1.6000171899795533,
+        "z": -0.0002644360065460205
+    },
+    "targetRotation": {
+        "x": 0.12372712790966034,
+        "y": 0.0033635287545621397,
+        "z": -0.026966040953993799,
+        "w": 0.9919441342353821
+    },
+    "observedRotation": {
+        "x": 0.12366583198308945,
+        "y": 0.0032740235328674318,
+        "z": -0.026921207085251809,
+        "w": 0.9919533133506775
+    },
+    "positionErrorUnityUnits": 0.00035352614941075444,
+    "rotationErrorDegrees": 0.0,
+    "alignmentCompleted": true
+}

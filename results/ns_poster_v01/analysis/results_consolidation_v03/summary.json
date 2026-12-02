@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "record_type": "derived_results_consolidation_current_five_run_series",
+  "scene_id": "ns_poster",
+  "native_run_count_per_representation": 5,
+  "pcvr_run_count_per_representation": 5,
+  "representations": [
+    {
+      "representation": "baseline",
+      "representation_variant_id": "baseline_v01",
+      "derivation": "trained_splatfacto",
+      "offline_psnr": 32.988563537597656,
+      "offline_ssim": 0.9536261558532715,
+      "offline_lpips": 0.10495328903198242,
+      "gaussian_count": 195760,
+      "ply_size_bytes": 48550073,
+      "ply_sha256": "23e3b3d3cd47e1aa0ad1daf7df96c4bd620af9edaf7996ccb865f5b60b80bebb",
+      "training_duration_seconds": 1357.726,
+      "offline_metric_scope": "same 13 held-out poster images"
+    },
+    {
+      "representation": "opacity_topk_100k",
+      "representation_variant_id": "opacity_topk_100k_v01",
+      "derivation": "deterministic_opacity_topk_from_baseline",
+      "offline_psnr": 22.715663323035606,
+      "offline_ssim": 0.8085106886350192,
+      "offline_lpips": 0.3194511899581322,
+      "gaussian_count": 100000,
+      "ply_size_bytes": 24801770,
+      "ply_sha256": "b2af0f8f9bda2ab2cc54db3e34147b6e02ea73cd71eb682ae803739f4f34c1d3",
+      "training_duration_seconds": "",
+      "offline_metric_scope": "same 13 held-out poster images; post-export PLY replacement"
+    },
+    {
+      "representation": "opacity_topk_50k",
+      "representation_variant_id": "opacity_topk_50k_v01",
+      "derivation": "deterministic_opacity_topk_from_baseline",
+      "offline_psnr": 17.514223098754883,
+      "offline_ssim": 0.6030300580538236,
+      "offline_lpips": 0.5189029024197505,
+      "gaussian_count": 50000,
+      "ply_size_bytes": 12401769,
+      "ply_sha256": "f4a5a1f80cd2d448338c22b2b21a777e2151f0171ad42dfd74046623742b26e5",
+      "training_duration_seconds": "",
+      "offline_metric_scope": "same 13 held-out poster images; post-export PLY replacement"
+    },
+    {
+      "representation": "scale_regularization",
+      "representation_variant_id": "scale_regularization_v01",
+      "derivation": "trained_splatfacto",
+      "offline_psnr": 32.94467544555664,
+      "offline_ssim": 0.9530986547470093,
+      "offline_lpips": 0.11009957641363144,
+      "gaussian_count": 181163,
+      "ply_size_bytes": 44930017,
+      "ply_sha256": "ef30974004080c6a64cc9a3db4d2642ee5d02b19794d391171c83538e34c1e4e",
+      "training_duration_seconds": 1281.545,
+      "offline_metric_scope": "same 13 held-out poster images"
+    },
+    {
+      "representation": "splatfacto_big",
+      "representation_variant_id": "splatfacto_big_v01",
+      "derivation": "trained_splatfacto",
+      "offline_psnr": 32.763633728027344,
+      "offline_ssim": 0.9540725946426392,
+      "offline_lpips": 0.08538226783275604,
+      "gaussian_count": 470962,
+      "ply_size_bytes": 116800169,
+      "ply_sha256": "70716105acdaa18caa3523b52c69cd8d46ab96650bbf4c6ad42a17868a651505",
+      "training_duration_seconds": 1913.5,
+      "offline_metric_scope": "same 13 held-out poster images"
+    }
+  ],
+  "quest_performance": [
+    {
+      "representation": "baseline",
+      "runs": 5,
+      "application_mean_ms": 45.05320739746094,
+      "application_run_mean_sd_ms": "",
+      "application_mean_p95_ms": 45.771027374267575,
+      "derived_application_fps": 22.195977995039637,
+      "ovr_csv_average_fps": 25.144163265306123,
+      "ovr_app_gpu_time_ms": 39.83821159183673,
+      "ovr_stale_frame_count": 47.93175510204081
+    },
+    {
+      "representation": "opacity_topk_100k",
+      "runs": 5,
+      "application_mean_ms": 26.30084571838379,
+      "application_run_mean_sd_ms": "",
+      "application_mean_p95_ms": 27.01319999694824,
+      "derived_application_fps": 38.02159104340204,
+      "ovr_csv_average_fps": 40.48881632653062,
+      "ovr_app_gpu_time_ms": 23.068684897959184,
+      "ovr_stale_frame_count": 33.76342857142857
+    },
+    {
+      "representation": "opacity_topk_50k",
+      "runs": 5,
+      "application_mean_ms": 17.133042907714845,
+      "application_run_mean_sd_ms": "",
+      "application_mean_p95_ms": 17.81689109802246,
+      "derived_application_fps": 58.36674812445077,
+      "ovr_csv_average_fps": 59.64133333333333,
+      "ovr_app_gpu_time_ms": 15.114321568627451,
+      "ovr_stale_frame_count": 13.410901960784315
+    },
+    {
+      "representation": "splatfacto_big",
+      "runs": 5,
+      "application_mean_ms": 65.61982727050781,
+      "application_run_mean_sd_ms": 0.0382125576801989,
+      "application_mean_p95_ms": 66.36710662841797,
+      "derived_application_fps": 15.239296438219066,
+      "ovr_csv_average_fps": 19.505469387755102,
+      "ovr_app_gpu_time_ms": "",
+      "ovr_stale_frame_count": ""
+    }
+  ],
+  "pcvr_performance": [
+    {
+      "representation": "baseline",
+      "runs": 5,
+      "application_mean_ms": 28.90993985639282,
+      "application_run_mean_sd_ms": 0.07649964976328069,
+      "application_mean_p95_ms": 30.961688995361328,
+      "derived_application_fps": 34.59017918983568,
+      "fraction_frames_within_72hz_budget": 0.0,
+      "unity_gpu_time_ms": 28.617545980238532,
+      "windows_working_set_mb": 673.5916466346155,
+      "windows_gpu_dedicated_usage_mb": 954.5430951286764
+    },
+    {
+      "representation": "opacity_topk_100k",
+      "runs": 5,
+      "application_mean_ms": 23.90855565424942,
+      "application_run_mean_sd_ms": 0.4914725532850044,
+      "application_mean_p95_ms": 28.600209426879882,
+      "derived_application_fps": 41.82603141993915,
+      "fraction_frames_within_72hz_budget": 0.0,
+      "unity_gpu_time_ms": 16.417599808016718,
+      "windows_working_set_mb": 660.9950721153846,
+      "windows_gpu_dedicated_usage_mb": 964.883203125
+    },
+    {
+      "representation": "opacity_topk_50k",
+      "runs": 5,
+      "application_mean_ms": 13.891380004246011,
+      "application_run_mean_sd_ms": 0.005673921452658194,
+      "application_mean_p95_ms": 14.339970588684082,
+      "derived_application_fps": 71.98708837382189,
+      "fraction_frames_within_72hz_budget": 0.4941202622404731,
+      "unity_gpu_time_ms": 10.576601112050298,
+      "windows_working_set_mb": 638.1843149038461,
+      "windows_gpu_dedicated_usage_mb": 954.3437109375
+    },
+    {
+      "representation": "splatfacto_big",
+      "runs": 5,
+      "application_mean_ms": 55.55123440018635,
+      "application_run_mean_sd_ms": 0.009928361301108373,
+      "application_mean_p95_ms": 56.20900955200195,
+      "derived_application_fps": 18.001400163245435,
+      "fraction_frames_within_72hz_budget": 0.0,
+      "unity_gpu_time_ms": 38.64465640798963,
+      "windows_working_set_mb": 691.0115384615385,
+      "windows_gpu_dedicated_usage_mb": 1018.396017922794
+    }
+  ],
+  "platform_comparison": [
+    {
+      "representation": "baseline",
+      "quest_native_mean_ms": 45.05320739746094,
+      "pcvr_windows_mean_ms": 28.90993985639282,
+      "descriptive_interval_reduction_percent": 35.83156111095855,
+      "quest_native_derived_fps": 22.195977995039637,
+      "pcvr_windows_derived_fps": 34.59017918983568
+    },
+    {
+      "representation": "opacity_topk_100k",
+      "quest_native_mean_ms": 26.30084571838379,
+      "pcvr_windows_mean_ms": 23.90855565424942,
+      "descriptive_interval_reduction_percent": 9.095867447571116,
+      "quest_native_derived_fps": 38.02159104340204,
+      "pcvr_windows_derived_fps": 41.82603141993915
+    },
+    {
+      "representation": "opacity_topk_50k",
+      "quest_native_mean_ms": 17.133042907714845,
+      "pcvr_windows_mean_ms": 13.891380004246011,
+      "descriptive_interval_reduction_percent": 18.920532219114115,
+      "quest_native_derived_fps": 58.36674812445077,
+      "pcvr_windows_derived_fps": 71.98708837382189
+    },
+    {
+      "representation": "splatfacto_big",
+      "quest_native_mean_ms": 65.61982727050781,
+      "pcvr_windows_mean_ms": 55.55123440018635,
+      "descriptive_interval_reduction_percent": 15.343827146656775,
+      "quest_native_derived_fps": 15.239296438219066,
+      "pcvr_windows_derived_fps": 18.001400163245435
+    }
+  ],
+  "historical_splatfacto_big_run_excluded_from_primary_series": "quest_visual_v04_splatfacto_big_fullpose_r01",
+  "limits": [
+    "PCVR é contingência renderizada no computador, não execução Android standalone.",
+    "FPS derivado de intervalos da aplicação não mede quadros apresentados ao visor.",
+    "As cinco runs splatfacto-big atuais ocorreram próximas no tempo.",
+    "As órbitas de 144 poses são diagnósticos visuais instrumentados, não sessões de movimento livre."
+  ]
+}

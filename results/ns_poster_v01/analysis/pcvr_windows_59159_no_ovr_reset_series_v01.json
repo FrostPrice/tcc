@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "series_id": "pcvr_windows_59159_no_ovr_reset_5x4_v01",
+  "status": "planned",
+  "execution_scope": "desktop_streaming_diagnostic",
+  "condition_id": "static_reference",
+  "protocol_id": "pcvr_quest207_pc208_nvidia59159_no_ovr_reset_v01",
+  "headset": "Meta Quest 3S via Meta Horizon Link",
+  "headset_link_version": "207.0.0.298.1358",
+  "pc_link_version_operator_confirmed": "208",
+  "nvidia_driver_version": "591.59",
+  "ovr_reset_before_run": false,
+  "capture_seconds": 75,
+  "alignment_mode": "FullPoseOnce",
+  "headset_screenshot_count": 5,
+  "headset_screenshot_initial_delay_seconds": 30,
+  "headset_screenshot_interval_seconds": 5,
+  "runner": "SplatVRLabUnity/scripts/invoke_windows_horizon_link_run.ps1",
+  "runs_by_variant": {
+    "baseline": [
+      "desktop_horizon_link_baseline_fullpose_r11",
+      "desktop_horizon_link_baseline_fullpose_r12",
+      "desktop_horizon_link_baseline_fullpose_r13",
+      "desktop_horizon_link_baseline_fullpose_r14",
+      "desktop_horizon_link_baseline_fullpose_r15"
+    ],
+    "pruned100k": [
+      "desktop_horizon_link_pruned100k_fullpose_r05",
+      "desktop_horizon_link_pruned100k_fullpose_r06",
+      "desktop_horizon_link_pruned100k_fullpose_r07",
+      "desktop_horizon_link_pruned100k_fullpose_r08",
+      "desktop_horizon_link_pruned100k_fullpose_r09"
+    ],
+    "pruned50k": [
+      "desktop_horizon_link_pruned50k_fullpose_r05",
+      "desktop_horizon_link_pruned50k_fullpose_r06",
+      "desktop_horizon_link_pruned50k_fullpose_r07",
+      "desktop_horizon_link_pruned50k_fullpose_r08",
+      "desktop_horizon_link_pruned50k_fullpose_r09"
+    ],
+    "splatfacto_big": [
+      "desktop_horizon_link_splatfacto_big_fullpose_r02",
+      "desktop_horizon_link_splatfacto_big_fullpose_r03",
+      "desktop_horizon_link_splatfacto_big_fullpose_r04",
+      "desktop_horizon_link_splatfacto_big_fullpose_r05",
+      "desktop_horizon_link_splatfacto_big_fullpose_r06"
+    ]
+  },
+  "excluded_pilots": [
+    "desktop_horizon_link_baseline_fullpose_r06",
+    "desktop_horizon_link_baseline_fullpose_r07",
+    "desktop_horizon_link_baseline_fullpose_r08",
+    "desktop_horizon_link_baseline_fullpose_r09",
+    "desktop_horizon_link_baseline_fullpose_r10"
+  ]
+}

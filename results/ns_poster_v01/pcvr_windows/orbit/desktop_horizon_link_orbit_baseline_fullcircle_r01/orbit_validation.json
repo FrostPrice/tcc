@@ -1,0 +1,21 @@
+{
+    "schema_version":  "1.0",
+    "evidence_directory":  "<LOCAL_CHECKOUT>\\experiments\\unitysplats_viability_v01\\evidence\\desktop_horizon_link_orbit_baseline_fullcircle_r01",
+    "variant_id":  "desktop_horizon_link_baseline_orbit_full_circle_v01",
+    "trajectory_id":  "chair_orbit_full_circle_r125_v01",
+    "capture_count":  144,
+    "verified_pose_count":  144,
+    "metric_filename":  "unitysplats_viability_v01_desktop_horizon_link_baseline_orbit_full_circle_v01_20261003T001203Z.json",
+    "method":  "mean absolute RGB difference on a 64x32 uniform sample of the ADB framebuffer",
+    "cardinal_differences":  {
+                                 "zero_vs_90_degrees":  37.987955729166664,
+                                 "zero_vs_180_degrees":  36.4267578125,
+                                 "zero_vs_270_degrees":  37.3701171875
+                             },
+    "cardinal_change_at_least_15":  true,
+    "thirty_degree_interval_minimum":  24.823404947916668,
+    "thirty_degree_interval_maximum":  32.724772135416664,
+    "maximum_position_error_unity_units":  0.0027061959262937307,
+    "maximum_rotation_error_degrees":  0,
+    "interpretation_limit":  "ADB captures transmitted PC/VR view; visual change does not establish stereo quality or standalone performance."
+}

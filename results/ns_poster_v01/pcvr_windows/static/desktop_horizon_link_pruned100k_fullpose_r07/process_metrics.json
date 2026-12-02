@@ -1,0 +1,870 @@
+{
+    "schema_version":  "1.1",
+    "source":  "Windows host process counters for the Unity player PID only",
+    "process_id":  2608,
+    "logical_processor_count":  16,
+    "cpu_utilization_denominator":  "All logical processors on the Windows host",
+    "gpu_source":  "Windows GPU Engine and GPU Process Memory counters filtered by player PID",
+    "gpu_limit":  "GPU engine percentages are per engine; do not sum them into a whole-GPU percentage.",
+    "sample_interval_seconds_requested":  5,
+    "samples":  [
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:52:53.3684830Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  0.1875,
+                        "cpu_utilization_percent_of_host":  null,
+                        "working_set_bytes":  123269120,
+                        "private_memory_bytes":  231157760
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:52:58.2285428Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  2.90625,
+                        "cpu_utilization_percent_of_host":  3.4962918563265415,
+                        "working_set_bytes":  661344256,
+                        "private_memory_bytes":  1475420160
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:53:03.3255588Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  4.8125,
+                        "cpu_utilization_percent_of_host":  2.3374583285592982,
+                        "working_set_bytes":  731508736,
+                        "private_memory_bytes":  1568555008
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:53:08.2111439Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  5.953125,
+                        "cpu_utilization_percent_of_host":  1.4591714408986551,
+                        "working_set_bytes":  739880960,
+                        "private_memory_bytes":  1575006208
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:53:13.3061605Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  7.5625,
+                        "cpu_utilization_percent_of_host":  1.9742023509795825,
+                        "working_set_bytes":  734425088,
+                        "private_memory_bytes":  1569660928
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:53:18.1954281Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  8.84375,
+                        "cpu_utilization_percent_of_host":  1.6378347750898314,
+                        "working_set_bytes":  738287616,
+                        "private_memory_bytes":  1573093376
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:53:23.2863211Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  10.53125,
+                        "cpu_utilization_percent_of_host":  2.0717141373821844,
+                        "working_set_bytes":  741117952,
+                        "private_memory_bytes":  1576185856
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:53:30.6532652Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  12.90625,
+                        "cpu_utilization_percent_of_host":  2.0149128048901579,
+                        "working_set_bytes":  736428032,
+                        "private_memory_bytes":  1572368384
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:53:37.9332726Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  15.203125,
+                        "cpu_utilization_percent_of_host":  1.9719030436699831,
+                        "working_set_bytes":  750243840,
+                        "private_memory_bytes":  1578463232
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:53:45.1738501Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  17.390625,
+                        "cpu_utilization_percent_of_host":  1.8882299098379929,
+                        "working_set_bytes":  751153152,
+                        "private_memory_bytes":  1578496000
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:53:52.6551246Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  19.625,
+                        "cpu_utilization_percent_of_host":  1.8666396681474529,
+                        "working_set_bytes":  742838272,
+                        "private_memory_bytes":  1569763328
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:54:00.4903029Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  21.875,
+                        "cpu_utilization_percent_of_host":  1.7947900432591304,
+                        "working_set_bytes":  751001600,
+                        "private_memory_bytes":  1578405888
+                    },
+                    {
+                        "sampled_at_utc":  "2026-10-02T22:54:03.3676601Z",
+                        "pid":  2608,
+                        "cpu_total_seconds":  22.765625,
+                        "cpu_utilization_percent_of_host":  1.9345551709742537,
+                        "working_set_bytes":  751734784,
+                        "private_memory_bytes":  1579184128
+                    }
+                ],
+    "gpu_samples":  [
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:52:55.7549380Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  896847872,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  0.83517774387405
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0.25533247539393183
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "ba1e7fc4-a010-4846-aa84-7fab7bf7a4e3",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:52:58.3578037Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1014636544,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  6.3879001606272219
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "016e50ce-b131-470c-ba03-b1dc2f0a143b",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:01.4573940Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1017856000,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  51.018775706018637
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "cd762d15-d125-4610-8b21-8146c70062bf",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:03.9559314Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020035072,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  53.617658407337
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "d0fe4559-efec-4ab3-ab13-393de5b4c175",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:06.5218846Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020035072,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  66.410160936659636
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "3592127d-2f2d-4040-9e75-779ed370189d",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:09.0797266Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020035072,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  69.835859965612485
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "6bdb05b1-e7af-43cf-8356-217a7a111f13",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:11.6335328Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020035072,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  46.420289749721952
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "1ceaab75-9366-4b03-98a8-9d3c25c6e3ff",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:14.1617551Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020035072,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  48.514994719135224
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "b3e15ee8-4b94-4870-b04b-f374a27c51c8",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:16.7974391Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020035072,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  46.568098502388771
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "f4ebbc14-5b7b-4bad-948a-92f5903c8c2e",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:19.2791276Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020035072,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  69.9104486114824
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "e6f622b0-dcd5-4180-acdc-2948e37f0b6d",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:21.7888033Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020035072,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  60.897200877295191
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "3d55a647-97d5-4398-998b-179a30a47779",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:24.3482503Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020035072,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  64.542459710979045
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "4dcd681a-8ea3-4ec3-8df0-05b3518c50e9",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:33.0289788Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020035072,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  48.234503406408436
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "59e8cf9d-b9c2-4a53-9d24-7518014fc54f",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:40.2093443Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020129280,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  70.954677171729145
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "4d24f341-d7b3-4d03-876a-528175158925",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:47.5658261Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020129280,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  57.613514615185139
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "5b6d17be-4222-4046-82c8-19629614b441",
+                            "PSShowComputerName":  false
+                        },
+                        {
+                            "sampled_at_utc":  "2026-10-02T22:53:54.9457410Z",
+                            "pid":  2608,
+                            "gpu_dedicated_usage_bytes":  1020129280,
+                            "gpu_engines":  [
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_0_engtype_3d",
+                                                    "utilization_percent":  64.624776279792727
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_1_engtype_legacyoverlay",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_2_engtype_videodecode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_3_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_4_engtype_copy",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_5_engtype_security",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_6_engtype_videoencode",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_7_engtype_ofa_0",
+                                                    "utilization_percent":  0
+                                                },
+                                                {
+                                                    "instance":  "pid_2608_luid_0x00000000_0x11c5f34e_phys_0_eng_8_engtype_vr",
+                                                    "utilization_percent":  0
+                                                }
+                                            ],
+                            "gpu_counter_error":  null,
+                            "PSComputerName":  "localhost",
+                            "RunspaceId":  "c868bbe4-5144-4d2d-9111-2fc03cc734a8",
+                            "PSShowComputerName":  false
+                        }
+                    ]
+}

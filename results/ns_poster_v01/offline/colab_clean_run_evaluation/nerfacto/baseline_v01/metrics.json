@@ -1,0 +1,17 @@
+{
+  "experiment_name": "exp_ns_poster_validate_colab_v01",
+  "method_name": "nerfacto",
+  "checkpoint": "<EXPERIMENT_DRIVE>/outputs/exp_ns_poster_validate_colab_v01/nerfacto/baseline_v01/nerfstudio_models/step-000029999.ckpt",
+  "results": {
+    "psnr": 19.891223907470703,
+    "psnr_std": 3.977538585662842,
+    "ssim": 0.8279884457588196,
+    "ssim_std": 0.06111494451761246,
+    "lpips": 0.20400290191173553,
+    "lpips_std": 0.07961470633745193,
+    "num_rays_per_sec": 186248.84375,
+    "num_rays_per_sec_std": 8800.9541015625,
+    "fps": 0.35927629470825195,
+    "fps_std": 0.01697714813053608
+  }
+}

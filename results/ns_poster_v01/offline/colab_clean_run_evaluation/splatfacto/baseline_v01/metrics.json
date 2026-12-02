@@ -1,0 +1,17 @@
+{
+  "experiment_name": "exp_ns_poster_validate_colab_v01",
+  "method_name": "splatfacto",
+  "checkpoint": "<EXPERIMENT_DRIVE>/outputs/exp_ns_poster_validate_colab_v01/splatfacto/baseline_v01/nerfstudio_models/step-000029999.ckpt",
+  "results": {
+    "psnr": 32.94437789916992,
+    "psnr_std": 4.14551305770874,
+    "ssim": 0.9532173871994019,
+    "ssim_std": 0.023725450038909912,
+    "lpips": 0.10677214711904526,
+    "lpips_std": 0.05653532221913338,
+    "num_rays_per_sec": 1729762.625,
+    "num_rays_per_sec_std": 501451.03125,
+    "fps": 3.346410036087036,
+    "fps_std": 0.9701104164123535
+  }
+}

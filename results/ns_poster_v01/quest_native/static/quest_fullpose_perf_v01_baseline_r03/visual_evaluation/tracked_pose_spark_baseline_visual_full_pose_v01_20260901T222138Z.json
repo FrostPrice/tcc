@@ -1,0 +1,36 @@
+{
+    "schemaVersion": "1.0",
+    "captureKind": "tracked_xr_stereo_screencap_marker",
+    "variantId": "spark_baseline_visual_full_pose_v01",
+    "representationVariantId": "baseline_v01",
+    "referencePoseId": "ns_poster_test_frame_00001",
+    "referenceFrame": "./images/frame_00001.png",
+    "completedAtUtc": "2026-09-01T22:21:38.2503130Z",
+    "alignmentMode": "FullPoseOnce",
+    "representationGaussianCount": 195760,
+    "targetPosition": {
+        "x": 0.0,
+        "y": 1.600000023841858,
+        "z": 0.0
+    },
+    "observedPosition": {
+        "x": -0.00022993981838226318,
+        "y": 1.5997141599655152,
+        "z": 0.00022402405738830566
+    },
+    "targetRotation": {
+        "x": 0.12372712790966034,
+        "y": 0.0033635287545621397,
+        "z": -0.026966040953993799,
+        "w": 0.9919441342353821
+    },
+    "observedRotation": {
+        "x": 0.12361706048250199,
+        "y": 0.0035100490786135198,
+        "z": -0.026955680921673776,
+        "w": 0.9919576644897461
+    },
+    "positionErrorUnityUnits": 0.0004298572603147477,
+    "rotationErrorDegrees": 0.0,
+    "alignmentCompleted": true
+}

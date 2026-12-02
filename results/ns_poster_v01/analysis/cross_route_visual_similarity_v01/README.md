@@ -1,0 +1,9 @@
+# Similaridade visual entre Quest nativo e PCVR
+
+Os arquivos `per_eye.csv`, `per_pose.csv` e `summary.csv` são derivados das capturas PNG e dos JSONs de pose em `quest_native/orbit/` e `pcvr_windows/orbit/`. O script de origem é [`analyze_cross_route_visual_similarity_v01.py`](../../../../../SplatVRLabUnity/scripts/analyze_cross_route_visual_similarity_v01.py). `summary.json` registra versões, política de recorte, transformações, pesos e identificadores das execuções.
+
+Foram usados os índices `0000, 0012, ..., 0132` (12 poses a cada 30°), escolhidos antes da análise para as folhas de contato. Em cada PNG de 3664 × 1920 pixels, um quadrado central de 1200 × 1200 pixels foi recortado de cada olho, nas mesmas coordenadas para ambas as rotas, e reduzido a 512 × 512 por Lanczos. Não houve máscara adicional, registro geométrico ou correção de cor. As métricas foram calculadas sobre valores RGB de oito bits das capturas. A média dos olhos gerou o valor por pose; a média e o desvio-padrão amostral das 12 poses geraram o resumo por representação.
+
+Para reproduzir, use Python 3.14 e as versões registradas em `summary.json`. Instale PyTorch e torchvision para CPU pelo [índice oficial de wheels](https://download.pytorch.org/whl/cpu), além de `lpips==0.1.4`, `pillow==13.0.0` e `scikit-image==0.26.0`. Configure `TORCH_HOME` para um diretório temporário com o peso oficial `alexnet-owt-7be5be79.pth` em `hub/checkpoints/`, execute o script na raiz do repositório e confira os SHA-256 de ambos os pesos em `summary.json`. O script recusa sobrescrever uma análise existente; `--output-dir` permite gerar uma cópia para conferência.
+
+Essas métricas quantificam **semelhança entre as capturas das rotas**. Elas incluem diferenças de renderização, composição e transmissão e não medem fidelidade ao RGB de referência, conforto, visão percebida no headset ou equivalência entre plataformas. As 12 poses da mesma cena não são amostras de cenas independentes.

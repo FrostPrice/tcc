@@ -1,0 +1,17 @@
+{
+  "experiment_name": "exp_ns_poster_baseline_v01",
+  "method_name": "splatfacto",
+  "checkpoint": "<EXPERIMENT_DRIVE>/outputs/exp_ns_poster_baseline_v01/splatfacto/baseline_v01/nerfstudio_models/step-000029999.ckpt",
+  "results": {
+    "psnr": 32.988563537597656,
+    "psnr_std": 3.8046228885650635,
+    "ssim": 0.9536261558532715,
+    "ssim_std": 0.024546122178435326,
+    "lpips": 0.10495328903198242,
+    "lpips_std": 0.06114838272333145,
+    "num_rays_per_sec": 1597129.125,
+    "num_rays_per_sec_std": 474026.0625,
+    "fps": 3.089816093444824,
+    "fps_std": 0.9170538783073425
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "record_type": "derived_results_consolidation",
+  "scene_id": "ns_poster",
+  "offline_evaluation_scope": "13 held-out images where metrics are present",
+  "quest_performance_scope": "FullPoseOnce static_reference on Meta Quest 3S",
+  "representations": [
+    {
+      "representation": "baseline",
+      "representation_variant_id": "baseline_v01",
+      "derivation": "trained_splatfacto",
+      "offline_psnr": 32.988563537597656,
+      "offline_ssim": 0.9536261558532715,
+      "offline_lpips": 0.10495328903198242,
+      "gaussian_count": 195760,
+      "ply_size_bytes": 48550073,
+      "ply_sha256": "23e3b3d3cd47e1aa0ad1daf7df96c4bd620af9edaf7996ccb865f5b60b80bebb",
+      "training_duration_seconds": 1357.726,
+      "offline_metric_scope": "same 13 held-out poster images"
+    },
+    {
+      "representation": "opacity_topk_100k",
+      "representation_variant_id": "opacity_topk_100k_v01",
+      "derivation": "deterministic_opacity_topk_from_baseline",
+      "offline_psnr": 22.715663323035606,
+      "offline_ssim": 0.8085106886350192,
+      "offline_lpips": 0.3194511899581322,
+      "gaussian_count": 100000,
+      "ply_size_bytes": 24801770,
+      "ply_sha256": "b2af0f8f9bda2ab2cc54db3e34147b6e02ea73cd71eb682ae803739f4f34c1d3",
+      "training_duration_seconds": "",
+      "offline_metric_scope": "same 13 held-out poster images; post-export PLY replacement"
+    },
+    {
+      "representation": "opacity_topk_50k",
+      "representation_variant_id": "opacity_topk_50k_v01",
+      "derivation": "deterministic_opacity_topk_from_baseline",
+      "offline_psnr": 17.514223098754883,
+      "offline_ssim": 0.6030300580538236,
+      "offline_lpips": 0.5189029024197505,
+      "gaussian_count": 50000,
+      "ply_size_bytes": 12401769,
+      "ply_sha256": "f4a5a1f80cd2d448338c22b2b21a777e2151f0171ad42dfd74046623742b26e5",
+      "training_duration_seconds": "",
+      "offline_metric_scope": "same 13 held-out poster images; post-export PLY replacement"
+    },
+    {
+      "representation": "scale_regularization",
+      "representation_variant_id": "scale_regularization_v01",
+      "derivation": "trained_splatfacto",
+      "offline_psnr": 32.94467544555664,
+      "offline_ssim": 0.9530986547470093,
+      "offline_lpips": 0.11009957641363144,
+      "gaussian_count": 181163,
+      "ply_size_bytes": 44930017,
+      "ply_sha256": "ef30974004080c6a64cc9a3db4d2642ee5d02b19794d391171c83538e34c1e4e",
+      "training_duration_seconds": 1281.545,
+      "offline_metric_scope": "same 13 held-out poster images"
+    },
+    {
+      "representation": "splatfacto_big",
+      "representation_variant_id": "splatfacto_big_v01",
+      "derivation": "trained_splatfacto",
+      "offline_psnr": 32.763633728027344,
+      "offline_ssim": 0.9540725946426392,
+      "offline_lpips": 0.08538226783275604,
+      "gaussian_count": 470962,
+      "ply_size_bytes": 116800169,
+      "ply_sha256": "70716105acdaa18caa3523b52c69cd8d46ab96650bbf4c6ad42a17868a651505",
+      "training_duration_seconds": 1913.5,
+      "offline_metric_scope": "same 13 held-out poster images"
+    }
+  ],
+  "quest_performance": [
+    {
+      "representation": "baseline",
+      "sample_kind": "five_run_series",
+      "repetitions": 5,
+      "application_frame_time_ms": 45.05320739746094,
+      "application_frame_time_p95_ms": 45.771027374267575,
+      "application_fps_from_frame_time": 22.195977995039637,
+      "ovr_average_frame_rate": 25.144163265306123,
+      "ovr_app_gpu_time_ms": 39.83821159183673,
+      "ovr_stale_frame_count": 47.93175510204081,
+      "decision": "retained_comparative_series"
+    },
+    {
+      "representation": "opacity_topk_100k",
+      "sample_kind": "five_run_series",
+      "repetitions": 5,
+      "application_frame_time_ms": 26.30084571838379,
+      "application_frame_time_p95_ms": 27.01319999694824,
+      "application_fps_from_frame_time": 38.02159104340204,
+      "ovr_average_frame_rate": 40.48881632653062,
+      "ovr_app_gpu_time_ms": 23.068684897959184,
+      "ovr_stale_frame_count": 33.76342857142857,
+      "decision": "retained_comparative_series"
+    },
+    {
+      "representation": "opacity_topk_50k",
+      "sample_kind": "five_run_series",
+      "repetitions": 5,
+      "application_frame_time_ms": 17.133042907714845,
+      "application_frame_time_p95_ms": 17.81689109802246,
+      "application_fps_from_frame_time": 58.36674812445077,
+      "ovr_average_frame_rate": 59.64133333333333,
+      "ovr_app_gpu_time_ms": 15.114321568627451,
+      "ovr_stale_frame_count": 13.410901960784315,
+      "decision": "retained_comparative_series"
+    },
+    {
+      "representation": "splatfacto_big",
+      "sample_kind": "single_static_diagnostic",
+      "repetitions": 1,
+      "application_frame_time_ms": 65.62479400634766,
+      "application_frame_time_p95_ms": 66.3716049194336,
+      "application_fps_from_frame_time": 15.238143069878033,
+      "ovr_average_frame_rate": "",
+      "ovr_app_gpu_time_ms": "",
+      "ovr_stale_frame_count": "",
+      "decision": "reject_for_standalone_performance"
+    }
+  ],
+  "qualitative_observations": [
+    {
+      "representation": "baseline",
+      "evidence_run_id": "quest_visual_observation_v01_baseline_r01",
+      "observation": "Chair geometry acceptable; background distortion and flicker observed.",
+      "scope": "operator observation, fixed full-pose condition"
+    },
+    {
+      "representation": "opacity_topk_100k",
+      "evidence_run_id": "quest_pruned100k_sort_diagnostic_v01_r01",
+      "observation": "Substantial background distortion remained; chair structure acceptable with flicker and texture artifacts.",
+      "scope": "operator observation, per-renderer-sort diagnostic; not a performance result"
+    },
+    {
+      "representation": "splatfacto_big",
+      "evidence_run_id": "quest_visual_v04_splatfacto_big_fullpose_r01",
+      "observation": "Visual quality was substantially better: the background retained more detail and was less distorted, color appeared correct, flicker was reduced, and the chair appeared correct.",
+      "scope": "operator observation, fixed full-pose condition; one run"
+    }
+  ],
+  "interpretation_limits": [
+    "Top-k variants are post-export deterministic opacity selections; the retained PLY parameters were rendered with the baseline Splatfacto pipeline and the same 13 held-out images.",
+    "Splatfacto-big is one controlled diagnostic and is not aggregated with five-run performance series.",
+    "Qualitative observations describe the fixed poster scene and pose; they do not generalize to arbitrary scenes."
+  ]
+}

@@ -72,6 +72,7 @@
 /experiments/**/exports/
 /experiments/**/outputs/
 /experiments/unity_setup_batch.log
+/experiments/
 
 # Artefatos locais comuns
 **/__pycache__/

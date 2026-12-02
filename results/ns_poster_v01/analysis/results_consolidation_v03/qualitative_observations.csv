@@ -1,0 +1,4 @@
+representation,evidence_run_id,observation,scope
+baseline,quest_visual_observation_v01_baseline_r01,Chair geometry acceptable; background distortion and flicker observed.,"operator observation, fixed full-pose condition"
+opacity_topk_100k,quest_pruned100k_sort_diagnostic_v01_r01,Substantial background distortion remained; chair structure acceptable with flicker and texture artifacts.,"operator observation, per-renderer-sort diagnostic; not a performance result"
+splatfacto_big,quest_visual_v04_splatfacto_big_fullpose_r01,"Visual quality was substantially better: the background retained more detail and was less distorted, color appeared correct, flicker was reduced, and the chair appeared correct.","operator observation, fixed full-pose condition; one run"

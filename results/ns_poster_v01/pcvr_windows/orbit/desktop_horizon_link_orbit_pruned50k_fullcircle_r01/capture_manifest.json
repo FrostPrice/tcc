@@ -1,0 +1,11 @@
+{
+    "schema_version":  "1.0",
+    "capture_kind":  "horizon_link_headset_framebuffer_orbit",
+    "trajectory_id":  "chair_orbit_full_circle_r125_v01",
+    "variant_id":  "desktop_horizon_link_opacity_topk_50k_orbit_full_circle_v01",
+    "representation_variant_id":  "opacity_topk_50k_v01",
+    "acknowledged_frames":  144,
+    "expected_frames":  144,
+    "three_pose_probe":  false,
+    "interpretation_limit":  "PC renderizado via Horizon Link; não é execução standalone nem medição binocular direta."
+}

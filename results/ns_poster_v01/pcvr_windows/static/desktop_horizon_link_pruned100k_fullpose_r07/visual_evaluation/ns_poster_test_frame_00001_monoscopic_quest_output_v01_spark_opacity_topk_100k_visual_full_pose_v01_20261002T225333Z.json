@@ -1,0 +1,29 @@
+{
+    "schemaVersion": "1.0",
+    "captureId": "ns_poster_test_frame_00001_monoscopic_quest_output_v01",
+    "variantId": "spark_opacity_topk_100k_visual_full_pose_v01",
+    "representationVariantId": "opacity_topk_100k_v01",
+    "representationGaussianCount": 100000,
+    "representationPlySha256": "b2af0f8f9bda2ab2cc54db3e34147b6e02ea73cd71eb682ae803739f4f34c1d3",
+    "referencePoseId": "ns_poster_test_frame_00001",
+    "referenceFrame": "./images/frame_00001.png",
+    "width": 540,
+    "height": 960,
+    "verticalFieldOfViewDegrees": 79.2784194946289,
+    "cameraPosition": {
+        "x": 0.0,
+        "y": 1.600000023841858,
+        "z": 0.0
+    },
+    "cameraRotation": {
+        "x": 0.12372712790966034,
+        "y": 0.0033635287545621397,
+        "z": -0.026966040953993799,
+        "w": 0.9919441342353821
+    },
+    "captureKind": "monoscopic_reference_pose_diagnostic",
+    "intrinsicsState": "eval_dataset_camera_parameters; monoscopic_offscreen_output_diagnostic_no_pixel_metrics",
+    "nonBackgroundFraction": 0.9993634223937988,
+    "completedAtUtc": "2026-10-02T22:53:33.8806606Z",
+    "imageFile": "ns_poster_test_frame_00001_monoscopic_quest_output_v01_spark_opacity_topk_100k_visual_full_pose_v01_20261002T225333Z.png"
+}

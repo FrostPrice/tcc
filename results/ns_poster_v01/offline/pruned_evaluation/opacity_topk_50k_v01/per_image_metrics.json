@@ -1,0 +1,119 @@
+[
+  {
+    "index": 0,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00001.png",
+    "metrics": {
+      "psnr": 18.002796173095703,
+      "ssim": 0.6035414934158325,
+      "lpips": 0.5893887877464294
+    }
+  },
+  {
+    "index": 1,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00012.png",
+    "metrics": {
+      "psnr": 18.436979293823242,
+      "ssim": 0.6169050931930542,
+      "lpips": 0.5275989174842834
+    }
+  },
+  {
+    "index": 2,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00039.png",
+    "metrics": {
+      "psnr": 16.743284225463867,
+      "ssim": 0.574409008026123,
+      "lpips": 0.5142691135406494
+    }
+  },
+  {
+    "index": 3,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00063.png",
+    "metrics": {
+      "psnr": 18.648439407348633,
+      "ssim": 0.6541260480880737,
+      "lpips": 0.4741241931915283
+    }
+  },
+  {
+    "index": 4,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00073.png",
+    "metrics": {
+      "psnr": 17.052724838256836,
+      "ssim": 0.6125314235687256,
+      "lpips": 0.5093289613723755
+    }
+  },
+  {
+    "index": 5,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00099.png",
+    "metrics": {
+      "psnr": 17.884639739990234,
+      "ssim": 0.580757737159729,
+      "lpips": 0.5086758732795715
+    }
+  },
+  {
+    "index": 6,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00107.png",
+    "metrics": {
+      "psnr": 17.85757064819336,
+      "ssim": 0.5903289914131165,
+      "lpips": 0.5088927745819092
+    }
+  },
+  {
+    "index": 7,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00117.png",
+    "metrics": {
+      "psnr": 16.591350555419922,
+      "ssim": 0.5806547999382019,
+      "lpips": 0.5122641324996948
+    }
+  },
+  {
+    "index": 8,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00159.png",
+    "metrics": {
+      "psnr": 17.722625732421875,
+      "ssim": 0.6311511993408203,
+      "lpips": 0.5554202198982239
+    }
+  },
+  {
+    "index": 9,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00167.png",
+    "metrics": {
+      "psnr": 17.536075592041016,
+      "ssim": 0.6178427934646606,
+      "lpips": 0.5339925289154053
+    }
+  },
+  {
+    "index": 10,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00177.png",
+    "metrics": {
+      "psnr": 16.53135108947754,
+      "ssim": 0.6023607850074768,
+      "lpips": 0.5063164830207825
+    }
+  },
+  {
+    "index": 11,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00204.png",
+    "metrics": {
+      "psnr": 17.72235107421875,
+      "ssim": 0.5761260986328125,
+      "lpips": 0.4745108485221863
+    }
+  },
+  {
+    "index": 12,
+    "reference_image": "/content/tcc_iii/exp_ns_poster_baseline_v01/dataset/images_2/frame_00214.png",
+    "metrics": {
+      "psnr": 16.9547119140625,
+      "ssim": 0.5986552834510803,
+      "lpips": 0.530954897403717
+    }
+  }
+]

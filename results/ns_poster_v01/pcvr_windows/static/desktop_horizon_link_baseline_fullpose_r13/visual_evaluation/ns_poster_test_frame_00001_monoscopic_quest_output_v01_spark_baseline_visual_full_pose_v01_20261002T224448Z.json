@@ -1,0 +1,29 @@
+{
+    "schemaVersion": "1.0",
+    "captureId": "ns_poster_test_frame_00001_monoscopic_quest_output_v01",
+    "variantId": "spark_baseline_visual_full_pose_v01",
+    "representationVariantId": "baseline_v01",
+    "representationGaussianCount": 195760,
+    "representationPlySha256": "23e3b3d3cd47e1aa0ad1daf7df96c4bd620af9edaf7996ccb865f5b60b80bebb",
+    "referencePoseId": "ns_poster_test_frame_00001",
+    "referenceFrame": "./images/frame_00001.png",
+    "width": 540,
+    "height": 960,
+    "verticalFieldOfViewDegrees": 79.2784194946289,
+    "cameraPosition": {
+        "x": 0.0,
+        "y": 1.600000023841858,
+        "z": 0.0
+    },
+    "cameraRotation": {
+        "x": 0.12372712790966034,
+        "y": 0.0033635287545621397,
+        "z": -0.026966040953993799,
+        "w": 0.9919441342353821
+    },
+    "captureKind": "monoscopic_reference_pose_diagnostic",
+    "intrinsicsState": "eval_dataset_camera_parameters; monoscopic_offscreen_output_diagnostic_no_pixel_metrics",
+    "nonBackgroundFraction": 1.0,
+    "completedAtUtc": "2026-10-02T22:44:48.7404746Z",
+    "imageFile": "ns_poster_test_frame_00001_monoscopic_quest_output_v01_spark_baseline_visual_full_pose_v01_20261002T224448Z.png"
+}

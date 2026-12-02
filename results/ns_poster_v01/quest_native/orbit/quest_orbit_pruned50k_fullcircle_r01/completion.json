@@ -1,0 +1,11 @@
+{
+    "schemaVersion": "1.0",
+    "trajectoryId": "chair_orbit_full_circle_r125_v01",
+    "variantId": "spark_opacity_topk_50k_orbit_full_circle_v01",
+    "representationVariantId": "opacity_topk_50k_v01",
+    "status": "complete",
+    "error": "",
+    "acknowledgedFrames": 144,
+    "expectedFrames": 144,
+    "completedAtUtc": "2026-09-30T23:53:35.7641530Z"
+}

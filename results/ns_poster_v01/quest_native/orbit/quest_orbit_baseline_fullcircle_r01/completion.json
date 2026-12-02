@@ -1,0 +1,11 @@
+{
+    "schemaVersion": "1.0",
+    "trajectoryId": "chair_orbit_full_circle_r125_v01",
+    "variantId": "spark_baseline_orbit_full_circle_v01",
+    "representationVariantId": "baseline_v01",
+    "status": "complete",
+    "error": "",
+    "acknowledgedFrames": 144,
+    "expectedFrames": 144,
+    "completedAtUtc": "2026-09-30T22:21:15.5857530Z"
+}

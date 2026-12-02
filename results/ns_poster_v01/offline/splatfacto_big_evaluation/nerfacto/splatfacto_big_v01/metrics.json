@@ -1,0 +1,17 @@
+{
+  "experiment_name": "exp_ns_poster_splatfacto_big_v01",
+  "method_name": "nerfacto",
+  "checkpoint": "<EXPERIMENT_DRIVE>/outputs/exp_ns_poster_splatfacto_big_v01/nerfacto/splatfacto_big_v01/nerfstudio_models/step-000029999.ckpt",
+  "results": {
+    "psnr": 19.593074798583984,
+    "psnr_std": 4.006624698638916,
+    "ssim": 0.8015790581703186,
+    "ssim_std": 0.07299203425645828,
+    "lpips": 0.2167612463235855,
+    "lpips_std": 0.08647140115499496,
+    "num_rays_per_sec": 197772.28125,
+    "num_rays_per_sec_std": 12765.0419921875,
+    "fps": 0.38150519132614136,
+    "fps_std": 0.024623919278383255
+  }
+}

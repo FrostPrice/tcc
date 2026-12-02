@@ -1,0 +1,17 @@
+{
+  "experiment_name": "exp_ns_poster_baseline_v01",
+  "method_name": "nerfacto",
+  "checkpoint": "<EXPERIMENT_DRIVE>/outputs/exp_ns_poster_baseline_v01/nerfacto/baseline_v01/nerfstudio_models/step-000029999.ckpt",
+  "results": {
+    "psnr": 19.667728424072266,
+    "psnr_std": 4.126555442810059,
+    "ssim": 0.8226104378700256,
+    "ssim_std": 0.06757548451423645,
+    "lpips": 0.20655907690525055,
+    "lpips_std": 0.08571651577949524,
+    "num_rays_per_sec": 200024.734375,
+    "num_rays_per_sec_std": 10572.041015625,
+    "fps": 0.385850191116333,
+    "fps_std": 0.020393598824739456
+  }
+}

@@ -1,0 +1,5 @@
+representation,sample_kind,repetitions,application_frame_time_ms,application_frame_time_p95_ms,application_fps_from_frame_time,ovr_average_frame_rate,ovr_app_gpu_time_ms,ovr_stale_frame_count,decision
+baseline,five_run_series,5,45.05320739746094,45.771027374267575,22.195977995039637,25.144163265306123,39.83821159183673,47.93175510204081,retained_comparative_series
+opacity_topk_100k,five_run_series,5,26.30084571838379,27.01319999694824,38.02159104340204,40.48881632653062,23.068684897959184,33.76342857142857,retained_comparative_series
+opacity_topk_50k,five_run_series,5,17.133042907714845,17.81689109802246,58.36674812445077,59.64133333333333,15.114321568627451,13.410901960784315,retained_comparative_series
+splatfacto_big,single_static_diagnostic,1,65.62479400634766,66.3716049194336,15.238143069878033,,,,reject_for_standalone_performance

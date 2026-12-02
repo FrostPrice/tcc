@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="1000" height="560" fill="white"/>
+<style>text{font-family:DejaVu Sans,sans-serif;fill:#222}</style>
+<text x="500" y="32" text-anchor="middle" font-size="21">Taxa derivada do intervalo médio entre quadros</text>
+<path d="M85 415.00 H960" stroke="#ddd"/>
+<text x="72" y="420.00" text-anchor="end" font-size="16">0</text>
+<path d="M85 362.50 H960" stroke="#ddd"/>
+<text x="72" y="367.50" text-anchor="end" font-size="16">15</text>
+<path d="M85 310.00 H960" stroke="#ddd"/>
+<text x="72" y="315.00" text-anchor="end" font-size="16">30</text>
+<path d="M85 257.50 H960" stroke="#ddd"/>
+<text x="72" y="262.50" text-anchor="end" font-size="16">45</text>
+<path d="M85 205.00 H960" stroke="#ddd"/>
+<text x="72" y="210.00" text-anchor="end" font-size="16">60</text>
+<path d="M85 152.50 H960" stroke="#ddd"/>
+<text x="72" y="157.50" text-anchor="end" font-size="16">75</text>
+<path d="M85 100.00 H960" stroke="#ddd"/>
+<text x="72" y="105.00" text-anchor="end" font-size="16">90</text>
+<rect x="132" y="337.31" width="54" height="77.69" fill="#356fa3"/>
+<text x="159" y="327.31" text-anchor="middle" font-size="16">22.20</text>
+<rect x="194" y="293.93" width="54" height="121.07" fill="#b56528"/>
+<text x="221" y="283.93" text-anchor="middle" font-size="16">34.59</text>
+<text x="190" y="445" text-anchor="middle" font-size="16">Baseline</text>
+<rect x="352" y="281.92" width="54" height="133.08" fill="#356fa3"/>
+<text x="379" y="271.92" text-anchor="middle" font-size="16">38.02</text>
+<rect x="414" y="268.61" width="54" height="146.39" fill="#b56528"/>
+<text x="441" y="258.61" text-anchor="middle" font-size="16">41.83</text>
+<text x="410" y="445" text-anchor="middle" font-size="16">Poda 100k</text>
+<rect x="572" y="210.72" width="54" height="204.28" fill="#356fa3"/>
+<text x="599" y="200.72" text-anchor="middle" font-size="16">58.37</text>
+<rect x="634" y="163.05" width="54" height="251.95" fill="#b56528"/>
+<text x="661" y="153.05" text-anchor="middle" font-size="16">71.99</text>
+<text x="630" y="445" text-anchor="middle" font-size="16">Poda 50k</text>
+<rect x="792" y="361.66" width="54" height="53.34" fill="#356fa3"/>
+<text x="819" y="351.66" text-anchor="middle" font-size="16">15.24</text>
+<rect x="854" y="352.00" width="54" height="63.00" fill="#b56528"/>
+<text x="881" y="342.00" text-anchor="middle" font-size="16">18.00</text>
+<text x="850" y="445" text-anchor="middle" font-size="16">Splatfacto-big</text>
+<text transform="translate(24 260) rotate(-90)" text-anchor="middle" font-size="17">Taxa estimada (quadros/s)</text>
+<rect x="250" y="475" width="20" height="20" fill="#356fa3"/>
+<text x="280" y="492" font-size="16">Quest nativo</text>
+<rect x="540" y="475" width="20" height="20" fill="#b56528"/>
+<text x="570" y="492" font-size="16">PCVR / Horizon Link</text>
+<text x="500" y="535" text-anchor="middle" font-size="14">Médias de cinco execuções por representação em cada rota.</text>
+</svg>

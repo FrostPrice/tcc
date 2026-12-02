@@ -1,0 +1,17 @@
+{
+    "schemaVersion": "1.0",
+    "recordType": "desktop_horizon_link_windows_build",
+    "variantId": "desktop_horizon_link_opacity_topk_100k_orbit_full_circle_v01",
+    "buildTarget": "StandaloneWindows64",
+    "graphicsApi": "Direct3D12",
+    "scriptingBackend": "IL2CPP",
+    "unityVersion": "6000.5.8f1",
+    "executable": "Builds\\Windows\\SplatVRLabUnity-horizon-link-orbit-pruned100k-fullcircle-dev-v01\\SplatVRLabUnity-horizon-link-orbit-pruned100k-fullcircle-dev-v01.exe",
+    "executableBytes": 667648,
+    "executableSha256": "5a23421def196022ca7281a47233d4d4d52638aaaa076b5bcf2a84b5fd230901",
+    "reportTotalBytes": 1673478675,
+    "durationSeconds": 17.5992004,
+    "warnings": 7,
+    "createdAtUtc": "2026-10-03T00:18:18.9028716Z",
+    "interpretationLimit": "Desktop rendering transmitted through Meta Horizon Link; not an Android/Vulkan standalone Quest measurement."
+}

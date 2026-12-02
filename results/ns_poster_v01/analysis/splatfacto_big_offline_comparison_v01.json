@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "record_type": "offline_variant_comparison",
+  "scene_id": "ns_poster",
+  "test_split": {
+    "image_count": 13,
+    "policy": "preserved source filename split",
+    "downscale_factor": 2,
+    "random_seed": 42,
+    "nerfstudio_version": "1.1.5",
+    "training_steps": 30000
+  },
+  "variants": {
+    "baseline_v01": {
+      "experiment_id": "exp_ns_poster_baseline_v01",
+      "method": "splatfacto",
+      "metrics": {
+        "psnr": 32.988563537597656,
+        "ssim": 0.9536261558532715,
+        "lpips": 0.10495328903198242
+      },
+      "gaussian_count": 195760,
+      "ply_size_bytes": 48550073,
+      "ply_sha256": "23e3b3d3cd47e1aa0ad1daf7df96c4bd620af9edaf7996ccb865f5b60b80bebb"
+    },
+    "scale_regularization_v01": {
+      "experiment_id": "exp_ns_poster_scale_reg_v01",
+      "method": "splatfacto",
+      "metrics": {
+        "psnr": 32.94467544555664,
+        "ssim": 0.9530986547470093,
+        "lpips": 0.11009957641363144
+      },
+      "gaussian_count": 181163,
+      "ply_size_bytes": 44930017,
+      "ply_sha256": "ef30974004080c6a64cc9a3db4d2642ee5d02b19794d391171c83538e34c1e4e"
+    },
+    "splatfacto_big_v01": {
+      "experiment_id": "exp_ns_poster_splatfacto_big_v01",
+      "method": "splatfacto-big",
+      "training_duration_seconds": 1913.5,
+      "metrics": {
+        "psnr": 32.763633728027344,
+        "ssim": 0.9540725946426392,
+        "lpips": 0.08538226783275604
+      },
+      "gaussian_count": 470962,
+      "ply_size_bytes": 116800169,
+      "ply_sha256": "70716105acdaa18caa3523b52c69cd8d46ab96650bbf4c6ad42a17868a651505",
+      "offline_metrics_path": "../../colab/records/exp_ns_poster_splatfacto_big_v01/evaluation/splatfacto/splatfacto_big_v01/metrics.json",
+      "ply_path": "../../colab/exports/exp_ns_poster_splatfacto_big_v01/splatfacto/splatfacto_big_v01/gaussian_splat/exp_ns_poster_splatfacto_big_v01_splatfacto_big_v01.ply"
+    }
+  },
+  "splatfacto_big_delta_vs_baseline": {
+    "psnr": -0.2249298095703125,
+    "ssim": 0.0004464387893676758,
+    "lpips": -0.01957102119922638,
+    "gaussian_count": 275202,
+    "gaussian_count_percent": 140.58132407029012,
+    "ply_size_bytes": 68250096,
+    "ply_size_percent": 140.57671138826095,
+    "training_duration_seconds": 555.774,
+    "training_duration_percent": 40.93404343153447
+  },
+  "decision": {
+    "outcome": "advance_to_unity_quest_diagnostic",
+    "rationale": "LPIPS improves on the same 13 held-out images and SSIM is marginally higher, despite a lower PSNR. The 2.4x representation size makes this a high-complexity diagnostic, not a presumed standalone-performance candidate.",
+    "required_controls": [
+      "Import the exported SH-coefficient PLY as a separate Unity asset; do not replace baseline_v01.",
+      "Use the corresponding reference_pose.json and FullPoseOnce alignment.",
+      "Keep UnitySplats renderer settings equal to the Spark baseline for the first test.",
+      "Collect one stationary visual/performance run before any renderer or pruning change."
+    ]
+  },
+  "interpretation_limits": [
+    "PSNR, SSIM and LPIPS are offline metrics and do not measure native Quest frame time or binocular stability.",
+    "The comparison characterizes only the fixed poster scene and its 13 held-out images.",
+    "The lower PSNR prevents claiming an unqualified visual-fidelity improvement."
+  ]
+}

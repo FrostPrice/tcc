@@ -1,0 +1,36 @@
+{
+    "schemaVersion": "1.0",
+    "captureKind": "tracked_xr_stereo_screencap_marker",
+    "variantId": "spark_opacity_topk_100k_visual_full_pose_v01",
+    "representationVariantId": "opacity_topk_100k_v01",
+    "referencePoseId": "ns_poster_test_frame_00001",
+    "referenceFrame": "./images/frame_00001.png",
+    "completedAtUtc": "2026-09-01T22:29:35.0771510Z",
+    "alignmentMode": "FullPoseOnce",
+    "representationGaussianCount": 100000,
+    "targetPosition": {
+        "x": 0.0,
+        "y": 1.600000023841858,
+        "z": 0.0
+    },
+    "observedPosition": {
+        "x": 0.00008956342935562134,
+        "y": 1.599826693534851,
+        "z": 0.0007784664630889893
+    },
+    "targetRotation": {
+        "x": 0.12372712790966034,
+        "y": 0.0033635287545621397,
+        "z": -0.026966040953993799,
+        "w": 0.9919441342353821
+    },
+    "observedRotation": {
+        "x": 0.1238933652639389,
+        "y": 0.0033333622850477697,
+        "z": -0.027025237679481508,
+        "w": 0.9919219613075256
+    },
+    "positionErrorUnityUnits": 0.0008025428396649659,
+    "rotationErrorDegrees": 0.0,
+    "alignmentCompleted": true
+}

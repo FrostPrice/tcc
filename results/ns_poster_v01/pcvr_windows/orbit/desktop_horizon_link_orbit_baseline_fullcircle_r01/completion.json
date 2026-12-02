@@ -1,0 +1,11 @@
+{
+    "schemaVersion": "1.0",
+    "trajectoryId": "chair_orbit_full_circle_r125_v01",
+    "variantId": "desktop_horizon_link_baseline_orbit_full_circle_v01",
+    "representationVariantId": "baseline_v01",
+    "status": "complete",
+    "error": "",
+    "acknowledgedFrames": 144,
+    "expectedFrames": 144,
+    "completedAtUtc": "2026-10-03T00:12:03.0476730Z"
+}

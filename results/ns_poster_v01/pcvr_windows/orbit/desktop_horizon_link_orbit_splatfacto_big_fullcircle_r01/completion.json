@@ -1,0 +1,11 @@
+{
+    "schemaVersion": "1.0",
+    "trajectoryId": "chair_orbit_full_circle_r125_v01",
+    "variantId": "desktop_horizon_link_splatfacto_big_orbit_full_circle_v01",
+    "representationVariantId": "splatfacto_big_v01",
+    "status": "complete",
+    "error": "",
+    "acknowledgedFrames": 144,
+    "expectedFrames": 144,
+    "completedAtUtc": "2026-10-03T01:24:04.6654542Z"
+}

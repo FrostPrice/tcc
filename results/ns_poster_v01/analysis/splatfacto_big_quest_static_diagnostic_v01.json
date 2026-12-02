@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "record_type": "quest_static_diagnostic_summary",
+  "scene_id": "ns_poster",
+  "run_id": "quest_visual_v04_splatfacto_big_fullpose_r01",
+  "status": "completed",
+  "representation": {
+    "variant_id": "splatfacto_big_v01",
+    "gaussian_count": 470962,
+    "ply_sha256": "70716105acdaa18caa3523b52c69cd8d46ab96650bbf4c6ad42a17868a651505",
+    "import_compression": "Spark"
+  },
+  "controls": {
+    "variant_id": "spark_splatfacto_big_visual_full_pose_v01",
+    "condition_id": "static_reference",
+    "alignment_mode": "FullPoseOnce",
+    "alignment_completed": true,
+    "renderer": {
+      "gamma_to_linear": true,
+      "sh_degree": 3,
+      "brightness": 1.0,
+      "splat_downscale_factor": 0.0,
+      "async_upload": false,
+      "sort_mode": "Always",
+      "sort_refresh_rate": 1,
+      "cutouts_refresh_rate": 1,
+      "render_order": 0
+    }
+  },
+  "run_artifacts": {
+    "app_measurement": {
+      "path": "quest_visual_v04_splatfacto_big_fullpose_r01/app_measurements/unitysplats_viability_v01_spark_splatfacto_big_visual_full_pose_v01_20260910T223138Z.json",
+      "sha256": "29c72f07c67bd0cf644796f2741c4b7c4116d95160adf9d19390ae69ccb242c8"
+    },
+    "tracked_pose_marker": {
+      "path": "quest_visual_v04_splatfacto_big_fullpose_r01/visual_evaluation/tracked_pose_spark_splatfacto_big_visual_full_pose_v01_20260910T223108Z.json",
+      "sha256": "3ebfb9774c6d77f50fe970221ae39c194256317dd944866a2910fb94c7f7d5be",
+      "position_error_unity_units": 0.0012659977655857802,
+      "rotation_error_degrees": 0.0
+    },
+    "stereo_screenshot": {
+      "path": "quest_visual_v04_splatfacto_big_fullpose_r01/screenshot.png",
+      "sha256": "0440d68b8531f1422c8051b358fcbb6651ab47e0ae170b4d9fb997fe6d07b05a",
+      "interpretation": "Framebuffer evidence only; it is not a measurement of the headset user's perceived color or binocular comfort."
+    }
+  },
+  "application_frame_time": {
+    "refresh_rate_hz": 72.00106811523438,
+    "sample_count": 458,
+    "mean_ms": 65.62479400634766,
+    "median_ms": 65.54219055175781,
+    "p95_ms": 66.3716049194336,
+    "maximum_ms": 72.19140625,
+    "derived_mean_fps": 15.238143069878033
+  },
+  "paired_baseline_reference": {
+    "run_id": "quest_visual_v02_baseline_fullpose_r01",
+    "gaussian_count": 195760,
+    "mean_ms": 51.16880416870117,
+    "derived_mean_fps": 19.543157520411196,
+    "delta_mean_ms": 14.455989837646484,
+    "delta_mean_percent": 28.251568651058868
+  },
+  "diagnostic_log_observations": [
+    "The app completed its 30-second measurement window without a crash.",
+    "Vulkan warnings about missing UnitySplats compute buffers occurred during startup before the later tracked-pose marker; the final stereo screenshot contains the scene, so they are retained as startup warnings rather than treated as proof of missing final rendering.",
+    "Unity GPU frame-time samples were not exposed by this application report; unityReportedGraphicsMemoryMb is a Unity-reported counter, not Quest VRAM."
+  ],
+  "decision": {
+    "outcome": "reject_for_standalone_performance",
+    "rationale": "The single controlled static run is approximately 15.24 FPS, below 30 FPS and 28.25% slower in mean frame time than the paired 195,760-Gaussian baseline. Additional performance repetitions are not warranted for this rejected high-complexity configuration.",
+    "qualitative_visual_assessment": {
+      "source": "headset operator observation after the controlled run",
+      "observation": "Visual quality was substantially better: the background retained more detail and was less distorted, color appeared correct, flicker was reduced, and the chair appeared correct.",
+      "interpretation": "This supports a fidelity/stability improvement for this fixed pose and scene, but does not override the standalone-performance rejection or establish generalization to other scenes."
+    }
+  }
+}

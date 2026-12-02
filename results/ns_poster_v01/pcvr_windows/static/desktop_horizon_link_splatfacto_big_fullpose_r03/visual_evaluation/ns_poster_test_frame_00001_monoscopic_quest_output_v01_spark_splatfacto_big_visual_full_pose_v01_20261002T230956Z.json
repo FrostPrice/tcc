@@ -1,0 +1,29 @@
+{
+    "schemaVersion": "1.0",
+    "captureId": "ns_poster_test_frame_00001_monoscopic_quest_output_v01",
+    "variantId": "spark_splatfacto_big_visual_full_pose_v01",
+    "representationVariantId": "splatfacto_big_v01",
+    "representationGaussianCount": 470962,
+    "representationPlySha256": "70716105acdaa18caa3523b52c69cd8d46ab96650bbf4c6ad42a17868a651505",
+    "referencePoseId": "ns_poster_test_frame_00001",
+    "referenceFrame": "./images/frame_00001.png",
+    "width": 540,
+    "height": 960,
+    "verticalFieldOfViewDegrees": 79.2784194946289,
+    "cameraPosition": {
+        "x": 0.0,
+        "y": 1.600000023841858,
+        "z": 0.0
+    },
+    "cameraRotation": {
+        "x": 0.12372712790966034,
+        "y": 0.0033635287545621397,
+        "z": -0.026966040953993799,
+        "w": 0.9919441342353821
+    },
+    "captureKind": "monoscopic_reference_pose_diagnostic",
+    "intrinsicsState": "eval_dataset_camera_parameters; monoscopic_offscreen_output_diagnostic_no_pixel_metrics",
+    "nonBackgroundFraction": 0.9999826550483704,
+    "completedAtUtc": "2026-10-02T23:09:56.1516815Z",
+    "imageFile": "ns_poster_test_frame_00001_monoscopic_quest_output_v01_spark_splatfacto_big_visual_full_pose_v01_20261002T230956Z.png"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "run_id": "quest_fullpose_perf_v01_pruned50k_r02",
+  "condition_id": "static_reference",
+  "expected_variant_id": "spark_opacity_topk_50k_visual_full_pose_v01",
+  "expected_representation_variant_id": "opacity_topk_50k_v01",
+  "expected_alignment_mode": "FullPoseOnce",
+  "require_visual_capture": false,
+  "require_tracked_pose_marker": true,
+  "apk_path": "SplatVRLabUnity/Builds/Android/SplatVRLabUnity-visual-pruned50k-fullpose-dev.apk",
+  "apk_sha256": "9e00682a429424d8efdab558dc0ebe16957ffbf3eebb96b388dda79a0f79b7e2",
+  "apk_size_bytes": 95077334,
+  "host_capture_started_at_utc": "2026-09-02T22:06:47Z",
+  "host_capture_finished_at_utc": "2026-09-02T22:07:42Z",
+  "external_capture_seconds": 45,
+  "report_wait_seconds": 0,
+  "operator_instruction_file": "operator_instruction.txt",
+  "application_measurement_index": "app_measurements_new.txt",
+  "visual_evaluation_index": "visual_evaluation_new.txt",
+  "ovr_metrics_index": "ovr_metrics_new.txt",
+  "ovr_metrics_status_file": "ovr_metrics_status.txt",
+  "notes": "Only application JSON, tracked-pose markers and OVR CSV files created during this run are pulled. screenshot.png is captured by the host after the fixed external session."
+}

@@ -1,0 +1,8 @@
+{
+  "scene_id": "ns_poster",
+  "representation": "splatfacto_big",
+  "source": "analysis/quest_splatfacto_big_current_build_five_run_v01/per_run.csv",
+  "aggregation": "unweighted mean of the five per-run means of all available OVR stale_frame_count samples",
+  "run_count": 5,
+  "mean_stale_frame_count": 53.88367346938776
+}

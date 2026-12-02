@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="1000" height="560" fill="white"/>
+<style>text{font-family:DejaVu Sans,sans-serif;fill:#222}</style>
+<text x="500" y="32" text-anchor="middle" font-size="21">Intervalo médio entre quadros da aplicação</text>
+<path d="M85 415.00 H960" stroke="#ddd"/>
+<text x="72" y="420.00" text-anchor="end" font-size="16">0</text>
+<path d="M85 352.00 H960" stroke="#ddd"/>
+<text x="72" y="357.00" text-anchor="end" font-size="16">15</text>
+<path d="M85 289.00 H960" stroke="#ddd"/>
+<text x="72" y="294.00" text-anchor="end" font-size="16">30</text>
+<path d="M85 226.00 H960" stroke="#ddd"/>
+<text x="72" y="231.00" text-anchor="end" font-size="16">45</text>
+<path d="M85 163.00 H960" stroke="#ddd"/>
+<text x="72" y="168.00" text-anchor="end" font-size="16">60</text>
+<path d="M85 100.00 H960" stroke="#ddd"/>
+<text x="72" y="105.00" text-anchor="end" font-size="16">75</text>
+<rect x="132" y="225.78" width="54" height="189.22" fill="#356fa3"/>
+<text x="159" y="215.78" text-anchor="middle" font-size="16">45.05</text>
+<rect x="194" y="293.58" width="54" height="121.42" fill="#b56528"/>
+<text x="221" y="283.58" text-anchor="middle" font-size="16">28.91</text>
+<text x="190" y="445" text-anchor="middle" font-size="16">Baseline</text>
+<rect x="352" y="304.54" width="54" height="110.46" fill="#356fa3"/>
+<text x="379" y="294.54" text-anchor="middle" font-size="16">26.30</text>
+<rect x="414" y="314.58" width="54" height="100.42" fill="#b56528"/>
+<text x="441" y="304.58" text-anchor="middle" font-size="16">23.91</text>
+<text x="410" y="445" text-anchor="middle" font-size="16">Poda 100k</text>
+<rect x="572" y="343.04" width="54" height="71.96" fill="#356fa3"/>
+<text x="599" y="333.04" text-anchor="middle" font-size="16">17.13</text>
+<rect x="634" y="356.66" width="54" height="58.34" fill="#b56528"/>
+<text x="661" y="346.66" text-anchor="middle" font-size="16">13.89</text>
+<text x="630" y="445" text-anchor="middle" font-size="16">Poda 50k</text>
+<rect x="792" y="139.40" width="54" height="275.60" fill="#356fa3"/>
+<text x="819" y="129.40" text-anchor="middle" font-size="16">65.62</text>
+<rect x="854" y="181.68" width="54" height="233.32" fill="#b56528"/>
+<text x="881" y="171.68" text-anchor="middle" font-size="16">55.55</text>
+<text x="850" y="445" text-anchor="middle" font-size="16">Splatfacto-big</text>
+<text transform="translate(24 260) rotate(-90)" text-anchor="middle" font-size="17">Tempo (ms)</text>
+<rect x="250" y="475" width="20" height="20" fill="#356fa3"/>
+<text x="280" y="492" font-size="16">Quest nativo</text>
+<rect x="540" y="475" width="20" height="20" fill="#b56528"/>
+<text x="570" y="492" font-size="16">PCVR / Horizon Link</text>
+<text x="500" y="535" text-anchor="middle" font-size="14">Médias de cinco execuções por representação em cada rota.</text>
+</svg>

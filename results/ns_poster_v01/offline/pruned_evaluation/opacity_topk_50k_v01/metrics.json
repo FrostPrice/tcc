@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "record_type": "post_export_pruned_splat_offline_evaluation",
+  "variant_id": "opacity_topk_50k_v01",
+  "source_config": "<EXPERIMENT_DRIVE>/outputs/exp_ns_poster_baseline_v01/splatfacto/baseline_v01/config.yml",
+  "source_ply": "<EXPERIMENT_DRIVE>/artifacts/pruning/exp_ns_poster_opacity_topk_50k_v01.ply",
+  "source_ply_sha256": "f4a5a1f80cd2d448338c22b2b21a777e2151f0171ad42dfd74046623742b26e5",
+  "gaussian_count": 50000,
+  "test_image_count": 13,
+  "metrics": {
+    "psnr": 17.514223098754883,
+    "psnr_std": 0.6596655927176857,
+    "ssim": 0.6030300580538236,
+    "ssim_std": 0.02257409967898861,
+    "lpips": 0.5189029024197505,
+    "lpips_std": 0.029412906892972393
+  },
+  "created_at_utc": "2026-09-13T18:22:14.820066+00:00",
+  "method": "Pipeline baseline Splatfacto carregado do checkpoint; parâmetros Gaussianos substituídos por PLY pós-exportação.",
+  "limitations": [
+    "Mesmas poses, imagens, resolução e divisão de teste da baseline.",
+    "Métricas offline; não medem desempenho nem conforto no Quest."
+  ]
+}

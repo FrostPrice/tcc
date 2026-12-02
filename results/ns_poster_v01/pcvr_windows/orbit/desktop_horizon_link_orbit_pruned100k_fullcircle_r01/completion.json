@@ -1,0 +1,11 @@
+{
+    "schemaVersion": "1.0",
+    "trajectoryId": "chair_orbit_full_circle_r125_v01",
+    "variantId": "desktop_horizon_link_opacity_topk_100k_orbit_full_circle_v01",
+    "representationVariantId": "opacity_topk_100k_v01",
+    "status": "complete",
+    "error": "",
+    "acknowledgedFrames": 144,
+    "expectedFrames": 144,
+    "completedAtUtc": "2026-10-03T00:44:12.8958177Z"
+}

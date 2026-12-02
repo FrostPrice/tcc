@@ -1,0 +1,17 @@
+{
+    "schemaVersion": "1.0",
+    "recordType": "desktop_horizon_link_windows_build",
+    "variantId": "desktop_horizon_link_opacity_topk_100k_visual_full_pose_v01",
+    "buildTarget": "StandaloneWindows64",
+    "graphicsApi": "Direct3D12",
+    "scriptingBackend": "IL2CPP",
+    "unityVersion": "6000.5.8f1",
+    "executable": "Builds\\Windows\\SplatVRLabUnity-horizon-link-pruned100k-fullpose-dev-v02\\SplatVRLabUnity-horizon-link-pruned100k-fullpose-dev-v02.exe",
+    "executableBytes": 667648,
+    "executableSha256": "5a23421def196022ca7281a47233d4d4d52638aaaa076b5bcf2a84b5fd230901",
+    "reportTotalBytes": 1668943416,
+    "durationSeconds": 291.8490371,
+    "warnings": 10,
+    "createdAtUtc": "2026-10-02T00:54:55.3600427Z",
+    "interpretationLimit": "Desktop rendering transmitted through Meta Horizon Link; not an Android/Vulkan standalone Quest measurement."
+}

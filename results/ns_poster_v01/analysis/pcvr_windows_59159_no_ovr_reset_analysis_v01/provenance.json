@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "series_id": "pcvr_windows_59159_no_ovr_reset_5x4_v01",
+  "source_validation": "experiments/unitysplats_viability_v01/derived/pcvr_windows_59159_no_ovr_reset_validation_v01/validation.json",
+  "run_ids": [
+    "desktop_horizon_link_baseline_fullpose_r11",
+    "desktop_horizon_link_baseline_fullpose_r12",
+    "desktop_horizon_link_baseline_fullpose_r13",
+    "desktop_horizon_link_baseline_fullpose_r14",
+    "desktop_horizon_link_baseline_fullpose_r15",
+    "desktop_horizon_link_pruned100k_fullpose_r05",
+    "desktop_horizon_link_pruned100k_fullpose_r06",
+    "desktop_horizon_link_pruned100k_fullpose_r07",
+    "desktop_horizon_link_pruned100k_fullpose_r08",
+    "desktop_horizon_link_pruned100k_fullpose_r09",
+    "desktop_horizon_link_pruned50k_fullpose_r05",
+    "desktop_horizon_link_pruned50k_fullpose_r06",
+    "desktop_horizon_link_pruned50k_fullpose_r07",
+    "desktop_horizon_link_pruned50k_fullpose_r08",
+    "desktop_horizon_link_pruned50k_fullpose_r09",
+    "desktop_horizon_link_splatfacto_big_fullpose_r02",
+    "desktop_horizon_link_splatfacto_big_fullpose_r03",
+    "desktop_horizon_link_splatfacto_big_fullpose_r04",
+    "desktop_horizon_link_splatfacto_big_fullpose_r05",
+    "desktop_horizon_link_splatfacto_big_fullpose_r06"
+  ],
+  "unit_of_replication": "independent_run",
+  "platform_scope": "desktop_streaming_diagnostic",
+  "memory_counter_source": "Windows process working set and GPU Process Memory counter, filtered by Unity player PID"
+}

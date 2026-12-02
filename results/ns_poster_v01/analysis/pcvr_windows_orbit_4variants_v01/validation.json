@@ -1,0 +1,92 @@
+{
+    "schema_version":  "1.0",
+    "record_type":  "pcvr_windows_orbit_four_variant_validation",
+    "scene_id":  "poster",
+    "trajectory_id":  "chair_orbit_full_circle_r125_v01",
+    "expected_variants":  4,
+    "validated_variants":  4,
+    "targets_match_baseline_at_all_144_indices":  true,
+    "runs":  [
+                 {
+                     "run_id":  "desktop_horizon_link_orbit_baseline_fullcircle_r01",
+                     "variant_id":  "desktop_horizon_link_baseline_orbit_full_circle_v01",
+                     "representation_variant_id":  "baseline_v01",
+                     "capture_count":  144,
+                     "verified_pose_count":  144,
+                     "process_sample_count":  144,
+                     "cardinal_differences_rgb_255":  {
+                                                          "zero_vs_90_degrees":  37.987955729166664,
+                                                          "zero_vs_180_degrees":  36.4267578125,
+                                                          "zero_vs_270_degrees":  37.3701171875
+                                                      },
+                     "minimum_thirty_degree_difference_rgb_255":  24.823404947916668,
+                     "maximum_position_error_unity_units":  0.0027061959262937307,
+                     "metric_file":  "unitysplats_viability_v01_desktop_horizon_link_baseline_orbit_full_circle_v01_20261003T001203Z.json",
+                     "metric_sha256":  "05a867122f6219d37db342eafbd12be8114ba4ec889092f0e3b9b49e5a006708",
+                     "xr_reported_refresh_hz":  72.00000762939453,
+                     "application_interval_mean_ms":  28.056209564208986,
+                     "application_interval_p95_ms":  29.416034698486329
+                 },
+                 {
+                     "run_id":  "desktop_horizon_link_orbit_pruned100k_fullcircle_r01",
+                     "variant_id":  "desktop_horizon_link_opacity_topk_100k_orbit_full_circle_v01",
+                     "representation_variant_id":  "opacity_topk_100k_v01",
+                     "capture_count":  144,
+                     "verified_pose_count":  144,
+                     "process_sample_count":  144,
+                     "cardinal_differences_rgb_255":  {
+                                                          "zero_vs_90_degrees":  38.082845052083336,
+                                                          "zero_vs_180_degrees":  37.356770833333336,
+                                                          "zero_vs_270_degrees":  39.157552083333336
+                                                      },
+                     "minimum_thirty_degree_difference_rgb_255":  28.3759765625,
+                     "maximum_position_error_unity_units":  0.0017015249468386173,
+                     "metric_file":  "unitysplats_viability_v01_desktop_horizon_link_opacity_topk_100k_orbit_full_circle_v01_20261003T004412Z.json",
+                     "metric_sha256":  "92307159c6a565c99d158ad358f1bff4229473f7c5f5d23eac3dd85970992769",
+                     "xr_reported_refresh_hz":  72.00000762939453,
+                     "application_interval_mean_ms":  17.363813400268556,
+                     "application_interval_p95_ms":  28.069252014160158
+                 },
+                 {
+                     "run_id":  "desktop_horizon_link_orbit_pruned50k_fullcircle_r01",
+                     "variant_id":  "desktop_horizon_link_opacity_topk_50k_orbit_full_circle_v01",
+                     "representation_variant_id":  "opacity_topk_50k_v01",
+                     "capture_count":  144,
+                     "verified_pose_count":  144,
+                     "process_sample_count":  144,
+                     "cardinal_differences_rgb_255":  {
+                                                          "zero_vs_90_degrees":  37.2919921875,
+                                                          "zero_vs_180_degrees":  36.8623046875,
+                                                          "zero_vs_270_degrees":  38.124837239583336
+                                                      },
+                     "minimum_thirty_degree_difference_rgb_255":  29.863606770833332,
+                     "maximum_position_error_unity_units":  0.0026900398079305887,
+                     "metric_file":  "unitysplats_viability_v01_desktop_horizon_link_opacity_topk_50k_orbit_full_circle_v01_20261003T010339Z.json",
+                     "metric_sha256":  "52ca271fb9a8d26bf400df21f24a24649e4ecdaccf67aeea01a59f53b0119a97",
+                     "xr_reported_refresh_hz":  72.00000762939453,
+                     "application_interval_mean_ms":  13.890233993530274,
+                     "application_interval_p95_ms":  14.334799766540528
+                 },
+                 {
+                     "run_id":  "desktop_horizon_link_orbit_splatfacto_big_fullcircle_r01",
+                     "variant_id":  "desktop_horizon_link_splatfacto_big_orbit_full_circle_v01",
+                     "representation_variant_id":  "splatfacto_big_v01",
+                     "capture_count":  144,
+                     "verified_pose_count":  144,
+                     "process_sample_count":  144,
+                     "cardinal_differences_rgb_255":  {
+                                                          "zero_vs_90_degrees":  33.492513020833336,
+                                                          "zero_vs_180_degrees":  35.479166666666664,
+                                                          "zero_vs_270_degrees":  35.424641927083336
+                                                      },
+                     "minimum_thirty_degree_difference_rgb_255":  23.552734375,
+                     "maximum_position_error_unity_units":  0.00074847985524684191,
+                     "metric_file":  "unitysplats_viability_v01_desktop_horizon_link_splatfacto_big_orbit_full_circle_v01_20261003T012404Z.json",
+                     "metric_sha256":  "2b2ae7e41d1252cf5ca963e521a24f2e204f9f79b1aa5cd3bcff9c31ec246530",
+                     "xr_reported_refresh_hz":  72.00000762939453,
+                     "application_interval_mean_ms":  51.83781814575195,
+                     "application_interval_p95_ms":  56.05281066894531
+                 }
+             ],
+    "interpretation_limit":  "PC renderizado via Meta Horizon Link. Os intervalos da aplicação incluem espera e captura ADB; não representam fluidez de movimento natural nem desempenho standalone."
+}

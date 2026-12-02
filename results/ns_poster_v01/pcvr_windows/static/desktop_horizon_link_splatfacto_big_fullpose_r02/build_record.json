@@ -1,0 +1,17 @@
+{
+    "schemaVersion": "1.0",
+    "recordType": "desktop_horizon_link_windows_build",
+    "variantId": "desktop_horizon_link_splatfacto_big_visual_full_pose_v01",
+    "buildTarget": "StandaloneWindows64",
+    "graphicsApi": "Direct3D12",
+    "scriptingBackend": "IL2CPP",
+    "unityVersion": "6000.5.8f1",
+    "executable": "Builds\\Windows\\SplatVRLabUnity-horizon-link-splatfacto-big-fullpose-dev-v02\\SplatVRLabUnity-horizon-link-splatfacto-big-fullpose-dev-v02.exe",
+    "executableBytes": 667648,
+    "executableSha256": "5a23421def196022ca7281a47233d4d4d52638aaaa076b5bcf2a84b5fd230901",
+    "reportTotalBytes": 1689717257,
+    "durationSeconds": 11.0565567,
+    "warnings": 7,
+    "createdAtUtc": "2026-10-02T21:27:01.1686216Z",
+    "interpretationLimit": "Desktop rendering transmitted through Meta Horizon Link; not an Android/Vulkan standalone Quest measurement."
+}
