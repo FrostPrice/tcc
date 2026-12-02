@@ -74,11 +74,11 @@ Por sua vez, os critérios de exclusão foram:
 
 \section{Discussão dos estudos selecionados}
 
-Esta seção discutiu os estudos selecionados, destacando suas principais contribuições, limitações e relações com o \textit{pipeline} proposto nesta pesquisa.
+Esta seção discute os estudos selecionados, destacando suas principais contribuições, limitações e relações com o \textit{pipeline} proposto nesta pesquisa.
 
 \subsection{NeRF}
 
-O trabalho \textit{NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis}, de Mildenhall et al. \cite{mildenhall2020}, constituiu o marco fundador da linha contemporânea de pesquisa em campos neurais para síntese de novas vistas.
+O trabalho \textit{NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis}, de \citeonline{mildenhall2020}, constituiu o marco fundador da linha contemporânea de pesquisa em campos neurais para síntese de novas vistas.
 
 Sua principal contribuição esteve na formulação de uma representação implícita contínua da cena, parametrizada por uma rede neural do tipo \textit{multilayer perceptron} (MLP), que recebia como entrada uma coordenada espacial tridimensional e uma direção de observação e produzia como saída a densidade volumétrica e a cor correspondente naquele ponto. A imagem final era obtida por integração ao longo dos raios emitidos pela câmera, em um processo de renderização volumétrica diferenciável.
 
@@ -98,7 +98,7 @@ Para a presente pesquisa, esse trabalho foi central porque estabeleceu o referen
 
 \subsection{\textit{Instant Neural Graphics Primitives with a Multiresolution Hash Encoding}}
 
-Müller et al. \cite{muller2022} propuseram uma contribuição decisiva para a viabilidade prática das representações neurais ao introduzir uma estratégia de codificação multirresolução baseada em tabelas hash treináveis. Em vez de depositar toda a capacidade representacional em uma MLP relativamente grande, o método distribuiu parte significativa da descrição espacial da cena em uma estrutura hierárquica de características indexadas de forma eficiente, permitindo o uso de redes menores e uma inferência mais rápida.
+\citeonline{muller2022} propuseram uma contribuição decisiva para a viabilidade prática das representações neurais ao introduzir uma estratégia de codificação multirresolução baseada em tabelas hash treináveis. Em vez de depositar toda a capacidade representacional em uma MLP relativamente grande, o método distribuiu parte significativa da descrição espacial da cena em uma estrutura hierárquica de características indexadas de forma eficiente, permitindo o uso de redes menores e uma inferência mais rápida.
 
 A Figura \ref{fig:instantngp_encoding} foi relevante porque demonstrou empiricamente a influência da codificação proposta. A comparação mostrou que abordagens sem codificação ou com codificações convencionais tendiam a produzir resultados mais borrados ou a exigir estruturas mais pesadas. Em contrapartida, a tabela hash multirresolução apresentada pelos autores preservou detalhes finos com custo computacional mais favorável. Assim, a imagem sustentou o argumento central do artigo: ganhos de eficiência poderiam ser obtidos pela representação dos dados, e não apenas pelo aumento da capacidade da rede.
 
@@ -116,9 +116,9 @@ No contexto desta pesquisa, a relevância do Instant-NGP residiu em funcionar co
 
 \subsection{\textit{VR-NeRF: High-Fidelity Virtualized Walkable Spaces}}
 
-Xu et al. \cite{xu2023} apresentaram um dos trabalhos mais próximos do problema investigado nesta pesquisa, ao propor um sistema de ponta a ponta para captura, reconstrução e visualização de espaços caminháveis em realidade virtual. A contribuição do estudo não se limitou à modelagem da cena, mas abrangeu todo o \textit{pipeline}, desde a aquisição de imagens em alta resolução e alta faixa dinâmica até a renderização em tempo compatível com uma experiência imersiva. Esse caráter sistêmico tornou o trabalho particularmente relevante, pois aproximou a discussão acadêmica de um cenário de uso efetivo.
+\citeonline{xu2023} apresentaram um dos trabalhos mais próximos do problema investigado nesta pesquisa, ao propor um sistema de ponta a ponta para captura, reconstrução e visualização de espaços caminháveis em realidade virtual. A contribuição do estudo não se limitou à modelagem da cena, mas abrangeu todo o \textit{pipeline}, desde a aquisição de imagens em alta resolução e alta faixa dinâmica até a renderização em tempo compatível com uma experiência imersiva. Esse caráter sistêmico tornou o trabalho particularmente relevante, pois aproximou a discussão acadêmica de um cenário de uso efetivo.
 
-A Figura \ref{fig:vrnerf_overview} evidenciou o caráter sistêmico da proposta. Diferentemente de trabalhos centrados apenas na síntese de novas vistas em visualização convencional, o VR-NeRF articulou captura especializada, modelagem adaptada e renderização binocular, deixando claro que o problema em VR não se resumia à qualidade da reconstrução. A imagem também mostrou que os autores trataram componentes auxiliares, como profundidade, normais, níveis de detalhe e grade de ocupação, indicando preocupação com eficiência e estabilidade visual além da reprodução fotográfica.
+A Figura \ref{fig:vrnerf_overview} evidencia o caráter sistêmico da proposta. Diferentemente de trabalhos centrados apenas na síntese de novas vistas em visualização convencional, o VR-NeRF articulou captura especializada, modelagem adaptada e renderização binocular, deixando claro que o problema em VR não se resumia à qualidade da reconstrução. A imagem também mostrou que os autores trataram componentes auxiliares, como profundidade, normais, níveis de detalhe e grade de ocupação, indicando preocupação com eficiência e estabilidade visual além da reprodução fotográfica.
 
 \begin{figure}[H]
     \centering
@@ -142,33 +142,17 @@ A Figura \ref{fig:vrnerf_scaling} complementou a discussão ao tornar visível a
 
 \subsection{\textit{3D Gaussian Splatting for Real-Time Radiance Field Rendering}}
 
-Kerbl et al. \cite{kerbl2023} introduziram o 3D Gaussian Splatting como alternativa explícita aos campos neurais implícitos para síntese de novas vistas e renderização de campos radiantes. O método partiu de uma nuvem inicial de pontos obtida por calibração e estruturou a cena como conjunto de gaussianas 3D anisotrópicas, cada uma com posição, covariância, opacidade e atributos de aparência. A renderização foi realizada por rasterização diferenciável e \textit{visibility-aware}, com composição ordenada das contribuições na imagem.
+\citeonline{kerbl2023} introduziram o 3D Gaussian Splatting como alternativa explícita aos campos neurais implícitos para síntese de novas vistas e renderização de campos radiantes. O método partiu de uma nuvem inicial de pontos obtida por calibração e estruturou a cena como conjunto de gaussianas 3D anisotrópicas, cada uma com posição, covariância, opacidade e atributos de aparência. A renderização foi realizada por rasterização diferenciável e \textit{visibility-aware}, com composição ordenada das contribuições na imagem.
 
-A Figura \ref{fig:3dgs_pipeline} explicitou a principal mudança de paradigma introduzida pelo método. Em vez de amostrar densamente ao longo de cada raio, como em abordagens implícitas, o 3D-GS projetou gaussianas explicitamente representadas e as compôs de forma eficiente na imagem final. O bloco de controle adaptativo de densidade mostrou que a representação não era fixa: podia ser refinada ao longo da otimização, com clonagem, divisão ou remoção de gaussianas conforme a complexidade local da cena. Esse ponto ajudou a compreender por que o método combinou boa qualidade visual com alta taxa de renderização.
+A Figura \ref{fig:3dgs_pipeline_kerbl} explicita a principal mudança de paradigma introduzida pelo método. Em vez de amostrar densamente ao longo de cada raio, como em abordagens implícitas, o 3D-GS projetou gaussianas explicitamente representadas e as compôs de forma eficiente na imagem final. O bloco de controle adaptativo de densidade mostrou que a representação não era fixa: podia ser refinada ao longo da otimização, com clonagem, divisão ou remoção de gaussianas conforme a complexidade local da cena. Esse ponto ajudou a compreender por que o método combinou boa qualidade visual com alta taxa de renderização.
 
-\begin{figure}[H]
-    \centering
-    \caption{Esquema do \textit{pipeline} do 3D Gaussian Splatting, incluindo inicialização a partir de pontos de SfM, projeção, rasterização diferenciável e controle adaptativo de densidade.}
-    \label{fig:3dgs_pipeline}
-    \fbox{\includegraphics[width=0.92\textwidth]{figuras/kerbl2023_fig2.png}}
-    \legend{Fonte: \cite{kerbl2023}.}
-\end{figure}
-
-A Figura \ref{fig:3dgs_comparison} reúne as comparações visuais e de desempenho apresentadas pelos autores.
-
-\begin{figure}[H]
-    \centering
-    \caption{Comparação visual e de desempenho entre métodos de síntese de novas vistas, evidenciando o compromisso entre tempo de treinamento, taxa de quadros e fidelidade visual.}
-    \label{fig:3dgs_comparison}
-    \fbox{\includegraphics[width=0.97\textwidth]{figuras/kerbl2023_fig1.png}}
-    \legend{Fonte: \cite{kerbl2023}.}
-\end{figure}
+A Figura \ref{fig:3dgs_qualidade_velocidade} reúne as comparações visuais e de desempenho apresentadas pelos autores.
 
 No escopo desta pesquisa, o trabalho de Kerbl et al. foi decisivo por tornar plausível uma estratégia de visualização mais aderente às restrições da realidade virtual. Embora o artigo não resolvesse, isoladamente, todos os desafios da implantação em ambientes imersivos, ele forneceu uma base metodológica para o uso de representações explícitas em cenários nos quais latência, taxa de quadros e previsibilidade de execução assumiam papel central.
 
 \subsection{\textit{UE-GS: High-Quality 3D Gaussian Splatting Real-Time Rendering for Unreal Engine}}
 
-Jin et al. \cite{jin2024} deslocaram a discussão do nível estritamente algorítmico para a integração prática em motor gráfico, ao abordar a renderização 3D Gaussian Splatting no Unreal Engine. Essa mudança de enfoque foi relevante para a presente pesquisa, pois o problema investigado não se encerrou na capacidade de reconstruir ou sintetizar vistas de uma cena, mas se estendeu à implantação dessa representação em um ambiente real de desenvolvimento imersivo.
+\citeonline{jin2024} deslocaram a discussão do nível estritamente algorítmico para a integração prática em motor gráfico, ao abordar a renderização 3D Gaussian Splatting no Unreal Engine. Essa mudança de enfoque foi relevante para a presente pesquisa, pois o problema investigado não se encerrou na capacidade de reconstruir ou sintetizar vistas de uma cena, mas se estendeu à implantação dessa representação em um ambiente real de desenvolvimento imersivo.
 
 A Figura \ref{fig:uegs_qualitative} foi pertinente porque evidenciou um tipo de ganho relevante em motores gráficos: preservação de contornos, estruturas finas e detalhes locais que poderiam se degradar quando a representação não estivesse suficientemente integrada ao \textit{pipeline} de renderização. As ampliações em vermelho tornaram a comparação mais objetiva e mostraram que a proposta dos autores se aproximou mais da referência do que a renderização 3D-GS tomada como base. Assim, a figura contribuiu para sustentar o argumento de que a discussão sobre representação de cena precisava ser acompanhada pela discussão sobre implantação em \textit{engine}.
 
@@ -186,9 +170,9 @@ Embora o trabalho não se concentrasse na avaliação de conforto visual ou dese
 
 \subsection{\textit{VRSplat: Fast and Robust Gaussian Splatting for Virtual Reality}}
 
-Tu et al. \cite{tu2025} apresentaram um estudo sobre a adaptação de 3D Gaussian Splatting à realidade virtual. Diferentemente de trabalhos que demonstraram elevado desempenho apenas em visualização convencional, o VRSplat partiu do reconhecimento de que a VR impunha exigências adicionais, como grande campo de visão, renderização estereoscópica, movimentos contínuos de cabeça e menor tolerância a artefatos temporais e inconsistências geométricas.
+\citeonline{tu2025} apresentaram um estudo sobre a adaptação de 3D Gaussian Splatting à realidade virtual. Diferentemente de trabalhos que demonstraram elevado desempenho apenas em visualização convencional, o VRSplat partiu do reconhecimento de que a VR impunha exigências adicionais, como grande campo de visão, renderização estereoscópica, movimentos contínuos de cabeça e menor tolerância a artefatos temporais e inconsistências geométricas.
 
-A Figura \ref{fig:vrsplat_pipeline} sintetizou a principal contribuição metodológica do VRSplat. Em vez de propor uma alteração pontual sobre o 3D Gaussian Splatting, o trabalho organizou um \textit{pipeline} integrado para realidade virtual, partindo de um modelo base eficiente, seguido de \textit{fine-tuning} com rasterização diferenciável livre de artefatos e renderização foveada. A figura evidenciou que a proposta dos autores não se limitou à melhoria isolada de qualidade visual, mas buscou conciliar robustez perceptual e desempenho para aplicações imersivas.
+A Figura \ref{fig:vrsplat_pipeline} sintetiza a principal contribuição metodológica do VRSplat. Em vez de propor uma alteração pontual sobre o 3D Gaussian Splatting, o trabalho organizou um \textit{pipeline} integrado para realidade virtual, partindo de um modelo base eficiente, seguido de \textit{fine-tuning} com rasterização diferenciável livre de artefatos e renderização foveada. A figura evidenciou que a proposta dos autores não se limitou à melhoria isolada de qualidade visual, mas buscou conciliar robustez perceptual e desempenho para aplicações imersivas.
 
 \begin{figure}[H]
     \centering

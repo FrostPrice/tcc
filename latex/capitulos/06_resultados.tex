@@ -16,7 +16,7 @@ A apresentação seguiu a ordem do procedimento: primeiro foram examinadas as im
 
 \subsection{Comparação offline entre NeRF e 3D-GS}
 
-Nerfacto (NeRF) e Splatfacto (3D-GS) foram treinados separadamente com as mesmas imagens do conjunto \textit{poster}, a mesma divisão explícita de treino e teste, 30 mil passos e semente 42. Na avaliação offline, os dois modelos foram renderizados com a mesma câmera em cada uma das 13 vistas retidas, na resolução de 539$\times$959 pixels. Cada renderização foi comparada com a mesma imagem RGB de referência. A Tabela \ref{tab:comparacao_nerf_3dgs_pareada} apresentou as médias e os desvios-padrão amostrais das métricas entre as vistas.
+Nerfacto (NeRF) e Splatfacto (3D-GS) foram treinados separadamente com as mesmas imagens do conjunto \textit{poster}, a mesma divisão explícita de treino e teste, 30 mil passos e semente 42. Na avaliação offline, os dois modelos foram renderizados com a mesma câmera em cada uma das 13 vistas retidas, na resolução de 539$\times$959 pixels. Cada renderização foi comparada com a mesma imagem RGB de referência. A Tabela \ref{tab:comparacao_nerf_3dgs_pareada} apresenta as médias e os desvios-padrão amostrais das métricas entre as vistas.
 
 \begin{table}[H]
 \centering
@@ -33,7 +33,9 @@ Splatfacto (3D-GS) & 32,989 $\pm$ 3,805 & 0,95277 $\pm$ 0,02510 & 0,10495 $\pm$ 
 \legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
-A diferença média entre Splatfacto e Nerfacto foi de 14,245 dB em PSNR, 0,16800 em SSIM e $-0{,}10422$ em LPIPS. O Splatfacto teve PSNR e SSIM maiores nas 13 vistas e LPIPS menor em 12 delas. A exceção foi a primeira vista: o LPIPS do Nerfacto foi 0,28431, ante 0,29202 do Splatfacto, embora PSNR e SSIM favorecessem o Splatfacto. A Figura \ref{fig:nerf_3dgs_pareada_vista_central} mostrou, sem recorte, a vista central por índice da sequência de teste, escolhida antes da interpretação visual. Nela, o quadro e os elementos ao fundo apareceram mais próximos da referência no render Splatfacto; o Nerfacto preservou a composição geral, com menor definição em detalhes locais. Essa inspeção de uma vista ilustrou, mas não substituiu, os valores das 13 imagens.
+A comparação pareada usou TorchMetrics 1.9.0 para SSIM, enquanto a Tabela \ref{tab:resultados_offline} usa \texttt{pytorch-msssim} 1.0.0 por meio da avaliação Splatfacto \cite{torchmetrics190Ssim,pytorchMsssim100}. Por isso, 0,95277 e 0,95363 descrevem implementações distintas da métrica, não duas reconstruções da cena. As imagens de entrada foram reduzidas para 540$\times$960 pixels; o datamanager produziu renderizações de 539$\times$959 pixels para a comparação pareada, dimensão efetiva registrada no relatório de avaliação. Não houve recorte manual.
+
+A diferença média entre Splatfacto e Nerfacto foi de 14,245 dB em PSNR, 0,16800 em SSIM e $-0{,}10422$ em LPIPS. O Splatfacto teve PSNR e SSIM maiores nas 13 vistas e LPIPS menor em 12 delas. A exceção foi a primeira vista: o LPIPS do Nerfacto foi 0,28431, ante 0,29202 do Splatfacto, embora PSNR e SSIM favorecessem o Splatfacto. A Figura \ref{fig:nerf_3dgs_pareada_vista_central} mostra, sem recorte, a vista central por índice da sequência de teste, escolhida antes da interpretação visual. Nela, o quadro e os elementos ao fundo apareceram mais próximos da referência no render Splatfacto; o Nerfacto preservou a composição geral, com menor definição em detalhes locais. Essa inspeção de uma vista ilustrou, mas não substituiu, os valores das 13 imagens.
 
 \begin{figure}[H]
 \centering
@@ -46,11 +48,13 @@ A diferença média entre Splatfacto e Nerfacto foi de 14,245 dB em PSNR, 0,1680
 \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-Os treinamentos diferiram no modo de otimização de câmeras. As 13 vistas pertenciam a uma única cena e não constituíram 13 cenas independentes. Portanto, a vantagem observada foi atribuída a essas duas configurações treinadas no conjunto \textit{poster}, sem inferir superioridade universal de 3D-GS.
+Os treinamentos diferiram no modo de otimização de câmeras. As 13 vistas pertenciam a uma única cena e não constituíram 13 cenas independentes. Portanto, a vantagem observada descreve essas duas configurações treinadas no conjunto \textit{poster}. Como os modos de otimização de câmeras diferiram, a comparação não isola a representação nem permite atribuir a ela toda a diferença.
 
 \subsection{Qualidade offline e complexidade das representações}
 
-A Tabela \ref{tab:resultados_offline} reuniu as métricas da \textit{baseline}, das variantes por poda e da \textit{splatfacto-big} no mesmo conjunto de imagens retidas.
+A Tabela \ref{tab:resultados_offline} reúne as métricas da \textit{baseline}, das variantes por poda e da \textit{splatfacto-big} no mesmo conjunto de imagens retidas.
+
+As podas \textit{top-k} selecionaram gaussianas por opacidade sem reotimizar as restantes. Assim, a perda de qualidade observada não caracteriza podas por contribuição visual seguidas de ajuste, nem uma redução do grau dos harmônicos esféricos.
 
 As métricas desta tabela foram obtidas pela rotina de avaliação do Splatfacto. O SSIM utilizou \texttt{pytorch-msssim}, versão 1.0.0 com \texttt{data\_range}=1, três canais e média dos resultados \cite{nerfstudio115Splatfacto}.
 
@@ -66,18 +70,18 @@ A \textit{splatfacto-big} teve SSIM mais alto e LPIPS mais baixo que a \textit{b
 \hline
 \textbf{Representação} & \textbf{PSNR} & \textbf{SSIM} & \textbf{LPIPS} & \textbf{Gaussianas} & \textbf{PLY (MB)} & \textbf{Tempo de treinamento} \\ \hline
 \textit{baseline} & 32,989 & 0,95363 & 0,10495 & 195.760 & 48,55 & 1.357,7 s \\
-\textit{top-k} 100k & 22,716 & 0,80851 & 0,31945 & 100.000 & 24,80 & -- \\
-\textit{top-k} 50k & 17,514 & 0,60303 & 0,51890 & 50.000 & 12,40 & -- \\
+\textit{top-k} 100k & 22,716 & 0,80851 & 0,31945 & 100.000 & 24,80 & Não se aplica \\
+\textit{top-k} 50k & 17,514 & 0,60303 & 0,51890 & 50.000 & 12,40 & Não se aplica \\
 \textit{splatfacto-big} & 32,764 & 0,95407 & 0,08538 & 470.962 & 116,80 & 1.913,5 s \\ \hline
 \end{tabularx}
 \legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
-As variantes por poda determinística \textit{top-k} foram derivadas da \textit{baseline}; portanto, não representaram novo treinamento. Para avaliá-las, a configuração \textit{splatfacto} da \textit{baseline} foi carregada e seus parâmetros gaussianos foram substituídos pelos PLYs podados, preservando as mesmas 13 poses, imagens e resolução de teste. A reavaliação da \textit{baseline} reproduziu as médias registradas anteriormente. Como fatos medidos, a poda para 100 mil gaussianas resultou em PSNR 22,716, SSIM 0,80851 e LPIPS 0,31945; a poda para 50 mil gaussianas resultou em PSNR 17,514, SSIM 0,60303 e LPIPS 0,51890. Nesse conjunto de teste e nesse critério de seleção por opacidade, a redução do PLY não preservou as métricas offline da \textit{baseline}.
+As variantes por poda determinística \textit{top-k} foram derivadas da \textit{baseline}; portanto, não representaram novo treinamento. Para avaliá-las, a configuração \textit{splatfacto} da \textit{baseline} foi carregada e seus parâmetros gaussianos foram substituídos pelos PLYs podados, preservando as mesmas 13 poses, imagens e resolução de teste. A reavaliação da \textit{baseline} reproduziu as médias da avaliação Splatfacto usada nesta tabela; o SSIM da comparação pareada usou outra implementação, como explicado acima. Como fatos medidos, a poda para 100 mil gaussianas resultou em PSNR 22,716, SSIM 0,80851 e LPIPS 0,31945; a poda para 50 mil gaussianas resultou em PSNR 17,514, SSIM 0,60303 e LPIPS 0,51890. Nesse conjunto de teste e nesse critério de seleção por opacidade, a redução do PLY não preservou as métricas offline da \textit{baseline}.
 
 \subsection{Desempenho em execução nativa no Quest}
 
-A Tabela \ref{tab:resultados_quest} reuniu a série de cinco execuções por variante. Os valores de intervalo entre quadros e de GPU foram calculados como médias das cinco médias por execução, acompanhadas pelo desvio-padrão amostral (DP) entre essas médias; não foram desvios calculados sobre quadros individuais agrupados. O FPS principal foi derivado do intervalo médio registrado pela aplicação. O FPS, o tempo de GPU e o contador de quadros obsoletos do OVR Metrics foram calculados sobre todas as linhas dos CSVs, que incluíram amostras fora da janela interna exata de 30 segundos. Para cada contador, a tabela apresentou a média das cinco médias por execução. Nos relatórios da aplicação das 20 execuções nativas, a taxa de atualização XR reportada foi aproximadamente 72 Hz, com variações inferiores a 0,002 Hz.
+A Tabela \ref{tab:resultados_quest} reúne a série de cinco execuções por variante. Os valores de intervalo entre quadros e de GPU foram calculados como médias das cinco médias por execução, acompanhadas pelo desvio-padrão amostral (DP) entre essas médias; não foram desvios calculados sobre quadros individuais agrupados. O FPS principal foi derivado do intervalo médio registrado pela aplicação. O FPS do OVR Metrics é um contador do runtime, obtido em outra janela de amostragem; as duas taxas não precisam coincidir. O contador \texttt{stale\_frame\_count} informa quadros obsoletos no último segundo, isto é, situações em que o quadro anterior foi reutilizado pelo compositor \cite{metaOVRMetrics2026}. O FPS, o tempo de GPU e o contador de quadros obsoletos do OVR Metrics foram calculados sobre todas as linhas dos CSVs, que incluíram amostras fora da janela interna exata de 30 segundos. Para cada contador, a tabela apresentou a média das cinco médias por execução. Nos relatórios da aplicação das 20 execuções nativas, a taxa de atualização XR reportada foi aproximadamente 72 Hz, com variações inferiores a 0,002 Hz.
 
 Portanto, o orçamento de referência dessas sessões foi 13,89 ms por quadro. A meta desejável de 90 FPS do protocolo corresponderia a 11,11 ms por quadro. Na série retida, as variantes com menos gaussianas apresentaram menores tempos médios de quadro e maiores FPS derivados.
 
@@ -89,7 +93,7 @@ Portanto, o orçamento de referência dessas sessões foi 13,89 ms por quadro. A
 \renewcommand{\arraystretch}{1.2}
 \begin{tabularx}{\textwidth}{p{2.3cm}C{2.05cm}C{1.4cm}C{1.4cm}C{2.05cm}X}
 \hline
-\textbf{Representação} & \textbf{Intervalo médio $\pm$ DP (ms)} & \textbf{FPS da aplicação} & \textbf{FPS OVR} & \textbf{GPU OVR média $\pm$ DP (ms)} & \textbf{Quadros obsoletos (média)} \\ \hline
+\textbf{Representação} & \textbf{Intervalo médio $\pm$ DP (ms)} & \textbf{FPS da aplicação} & \textbf{FPS OVR} & \textbf{GPU OVR média $\pm$ DP (ms)} & \textbf{Quadros obsoletos/s (média)} \\ \hline
 \textit{baseline} & 45,053 $\pm$ 3,431 & 22,20 & 25,14 & 39,84 $\pm$ 2,41 & 47,93 \\
 \textit{top-k} 100k & 26,301 $\pm$ 0,007 & 38,02 & 40,49 & 23,07 $\pm$ 0,26 & 33,76 \\
 \textit{top-k} 50k & 17,133 $\pm$ 0,018 & 58,37 & 59,64 & 15,11 $\pm$ 0,22 & 13,41 \\
@@ -104,7 +108,7 @@ A \textit{splatfacto-big} preservou melhor o detalhe em observações visuais, m
 
 A \textit{baseline} apresentou DP de 3,431 ms entre as médias de intervalo de suas cinco execuções, maior que o das outras três variantes. Sua primeira média foi de 51,190 ms, enquanto as quatro seguintes ficaram entre 43,497 e 43,533 ms. A diferença observada não foi atribuída a aquecimento, estado térmico ou outra causa sem medição que a isolasse. Para as sessões orbitais da Tabela \ref{tab:diagnostico_orbita_nativa}, houve uma execução por representação, de modo que não foi calculado DP entre execuções.
 
-A Tabela \ref{tab:memoria_quest} apresentou os contadores de memória disponíveis nos CSVs do OVR Metrics Tool para as mesmas cinco execuções nativas de cada variante. Para cada contador, calculou-se primeiro a média das leituras disponíveis em cada CSV e, depois, a média das cinco execuções, inclusive amostras externas à janela interna exata de 30 segundos. As unidades MB são as reportadas pela ferramenta, sem conversão.
+A Tabela \ref{tab:memoria_quest} apresenta os contadores de memória disponíveis nos CSVs do OVR Metrics Tool para as mesmas cinco execuções nativas de cada variante. Para cada contador, calculou-se primeiro a média das leituras disponíveis em cada CSV e, depois, a média das cinco execuções, inclusive amostras externas à janela interna exata de 30 segundos. As unidades MB são as reportadas pela ferramenta, sem conversão.
 
 \begin{table}[H]
 \centering
@@ -125,7 +129,7 @@ A Tabela \ref{tab:memoria_quest} apresentou os contadores de memória disponíve
 
 Os contadores PSS, RSS e USS descreveram estimativas de memória do processo da aplicação segundo o OVR Metrics Tool. A coluna de GPU física foi atribuída à aplicação pela mesma ferramenta.
 
-A redução de 195.760 para 50.000 gaussianas coincidiu com queda de 402,11 para 394,06 MB neste último contador, muito menor que a redução do tamanho do PLY. A medição incluiu outros recursos da aplicação e do sistema, não isolou o custo das gaussianas e não deve ser denominada VRAM do Quest.
+A redução de 195.760 para 50.000 gaussianas coincidiu com queda de 402,11 para 394,06 MB neste último contador, muito menor que a redução do tamanho do PLY. O PLY é o arquivo de intercâmbio; o UnitySplats o importa em uma representação Spark, cujo tamanho efetivo dos ativos em execução não foi registrado \cite{unitySplatsGithub}. Os CSVs do OVR Metrics registraram buffer por olho de 1680$\times$1760 pixels e valores zero nos campos de modo, nível e ajuste dinâmico de foveação nas 996 amostras nativas; esses campos não demonstram que outras técnicas de redução de custo gráfico estavam ausentes. A escala URP configurada foi 1, mas não houve captura da resolução final apresentada por olho após todas as etapas XR \cite{unityXRSettings}. A medição incluiu outros recursos da aplicação e do sistema, não isolou o custo das gaussianas e não deve ser denominada VRAM do Quest.
 
 \begin{figure}[H]
 \centering
@@ -135,7 +139,7 @@ A redução de 195.760 para 50.000 gaussianas coincidiu com queda de 402,11 para
 \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-As capturas estéreo da Figura \ref{fig:quest_capturas_estereo} ofereceram evidência qualitativa complementar sob a mesma condição de referência. Na inspeção das três imagens, a estrutura global da cadeira permaneceu reconhecível, enquanto a fragmentação e a perda de detalhes no piso e no fundo foram mais aparentes nas versões podadas. Essa foi uma observação das imagens selecionadas, e não uma métrica de fidelidade.
+As capturas estéreo da Figura \ref{fig:quest_capturas_estereo} oferecem evidência qualitativa complementar sob a mesma condição de referência. Na inspeção visual das três imagens, a estrutura global da cadeira permaneceu reconhecível, enquanto a fragmentação e a perda de detalhes no piso e no fundo foram mais aparentes nas versões podadas. Essa observação das imagens selecionadas não constitui avaliação com diversos participantes nem métrica de fidelidade binocular.
 
 \begin{figure}[H]
 \centering
@@ -147,7 +151,7 @@ As capturas estéreo da Figura \ref{fig:quest_capturas_estereo} ofereceram evid�
 
 \subsection{Movimentação orbital controlada na execução nativa}
 
-As quatro trajetórias orbitais nativas constituíram a avaliação de movimentação virtual controlada da cena. Terminaram com 144 de 144 poses confirmadas, abrangendo de 0 a 357,5 graus. Todos os PNGs foram preservados, e os alvos de câmera registrados coincidiram entre as representações em cada índice. A Figura \ref{fig:quest_orbita_0} apresentou a vista de 0 grau e a Figura \ref{fig:quest_orbita_180} a vista oposta, sempre na mesma ordem de variantes. Essa regra de seleção por ângulo, definida antes da interpretação das imagens, permitiu observar mudanças de enquadramento sem escolher apenas vistas visualmente favoráveis.
+As quatro trajetórias orbitais nativas constituíram a avaliação de movimentação virtual controlada da cena. Terminaram com 144 de 144 poses confirmadas, abrangendo de 0 a 357,5 graus. Todos os PNGs foram preservados, e os alvos de câmera registrados coincidiram entre as representações em cada índice. A Figura \ref{fig:quest_orbita_0} apresenta a vista de 0 grau e a Figura \ref{fig:quest_orbita_180} a vista oposta, sempre na mesma ordem de variantes. Essa regra de seleção por ângulo, definida antes da interpretação das imagens, permitiu observar mudanças de enquadramento sem escolher apenas vistas visualmente favoráveis.
 
 \begin{figure}[H]
 \centering
@@ -173,7 +177,7 @@ As quatro trajetórias orbitais nativas constituíram a avaliação de movimenta
 
 Nas duas vistas e na inspeção uniforme do restante da volta, a cadeira permaneceu reconhecível nas quatro representações. A poda 100k apresentou mais manchas e descontinuidades no piso e no fundo que a \textit{baseline}; na 50k, a fragmentação dessas regiões e de alguns contornos da cadeira tornou-se mais pronunciada. A \textit{splatfacto-big} preservou relativamente melhor a continuidade do piso e dos objetos de fundo, embora persistissem deformações nas periferias e regiões superiores.
 
-A Tabela \ref{tab:diagnostico_orbita_nativa} reuniu os intervalos de quadro registrados pela aplicação durante cada sessão orbital. Todas as médias excederam os 13,89 ms correspondentes a 72 Hz. Entretanto, as sessões incluíram espera por confirmação, captura ADB e transições entre pontos de vista; por isso, seus intervalos não foram agregados às cinco repetições estacionárias nem usados para estimar fluidez durante movimento natural da cabeça.
+A Tabela \ref{tab:diagnostico_orbita_nativa} reúne os intervalos de quadro registrados pela aplicação durante cada sessão orbital. Todas as médias excederam os 13,89 ms correspondentes a 72 Hz. Entretanto, as sessões incluíram espera por confirmação, captura ADB e transições entre pontos de vista; por isso, seus intervalos não foram agregados às cinco repetições estacionárias nem usados para estimar fluidez durante movimento natural da cabeça.
 
 \begin{table}[H]
 \centering
@@ -198,7 +202,7 @@ A variante \textit{splatfacto-big}, com 470.962 gaussianas e 116,80 MB, foi aval
 
 Durante a observação qualitativa no headset, foram identificados fundo com mais detalhes e menor distorção, cor correta, menos cintilação e cadeira visualmente correta.
 
-A Figura \ref{fig:quest_big_captura} documentou o quadro estéreo da execução histórica. A cadeira conservou sua estrutura e partes do fundo permaneceram discerníveis, mas foram observadas regiões irregulares nas superfícies e no piso.
+A Figura \ref{fig:quest_big_captura} documenta o quadro estéreo da execução histórica. A cadeira conservou sua estrutura e partes do fundo permaneceram discerníveis, mas foram observadas regiões irregulares nas superfícies e no piso.
 
 \begin{figure}[H]
 \centering
@@ -214,7 +218,7 @@ Como contingência distinta da execução \textit{standalone}, foram realizadas 
 
 O computador de avaliação tinha processador AMD Ryzen 7 5700G, GPU NVIDIA GeForce RTX 3060 e Windows 11 Pro de 64 bits. O processador contava com oito núcleos e 16 processadores lógicos. Foram mantidas a cena, as representações e a condição de pose fixa utilizadas na avaliação nativa. No PCVR, o computador renderizou a aplicação, enquanto o Meta Quest 3S recebeu as imagens transmitidas e forneceu o rastreamento. Essa configuração permitiu observar o comportamento das mesmas representações em uma plataforma de processamento distinta.
 
-A Figura \ref{fig:quest_big_captura}, apresentada na seção anterior, mostrou uma captura estéreo da execução nativa diagnóstica da \textit{splatfacto-big}. A Figura \ref{fig:pcvr_big_captura} mostrou uma captura estéreo da mesma representação renderizada no computador e transmitida ao Quest, também anterior à série estacionária final. As duas imagens permitiram inspecionar visualmente a cadeira e elementos do fundo em cada rota. Por serem capturas diagnósticas de sessões distintas, não foram usadas no cálculo de similaridade entre rotas. Esse cálculo empregou vistas orbitais correspondentes, apresentadas adiante; a fidelidade em relação ao RGB permaneceu na avaliação offline da Tabela \ref{tab:resultados_offline}.
+A Figura \ref{fig:quest_big_captura}, apresentada na seção anterior, mostrou uma captura estéreo da execução nativa diagnóstica da \textit{splatfacto-big}. A Figura \ref{fig:pcvr_big_captura} mostra uma captura estéreo da mesma representação renderizada no computador e transmitida ao Quest, também anterior à série estacionária final. As duas imagens permitiram inspecionar visualmente a cadeira e elementos do fundo em cada rota. Por serem capturas diagnósticas de sessões distintas, não foram usadas no cálculo de similaridade entre rotas. Esse cálculo empregou vistas orbitais correspondentes, apresentadas adiante; a fidelidade em relação ao RGB permaneceu na avaliação offline da Tabela \ref{tab:resultados_offline}.
 
 \begin{figure}[H]
 \centering
@@ -232,16 +236,16 @@ A Figura \ref{fig:quest_big_captura}, apresentada na seção anterior, mostrou u
 \renewcommand{\arraystretch}{1.2}
 \begin{tabularx}{\textwidth}{p{2.7cm}C{1.5cm}C{2.2cm}C{1.5cm}C{1.5cm}X}
 \hline
-\textbf{Representação} & \textbf{Gaussianas} & \textbf{Intervalo médio $\pm$ DP (ms)} & \textbf{p95 médio (ms)} & \textbf{Taxa derivada (quadros/s)} & \textbf{Quadros $\leq$ 13,889 ms} \\ \hline
-\textit{baseline} & 195.760 & 28,910 $\pm$ 0,076 & 30,962 & 34,59 & 0,0\% \\
-\textit{top-k} 100k & 100.000 & 23,909 $\pm$ 0,491 & 28,600 & 41,83 & 0,0\% \\
-\textit{top-k} 50k & 50.000 & 13,891 $\pm$ 0,006 & 14,340 & 71,99 & 49,4\% \\
-\textit{splatfacto-big} & 470.962 & 55,551 $\pm$ 0,010 & 56,209 & 18,00 & 0,0\% \\ \hline
+\textbf{Representação} & \textbf{Gaussianas} & \textbf{Intervalo médio $\pm$ DP (ms)} & \textbf{p95 médio (ms)} & \textbf{Taxa derivada (quadros/s)} & \textbf{Intervalos $\geq$ 27,778 ms} \\ \hline
+\textit{baseline} & 195.760 & 28,910 $\pm$ 0,076 & 30,962 & 34,59 & 4.943/5.192 \\
+\textit{top-k} 100k & 100.000 & 23,909 $\pm$ 0,491 & 28,600 & 41,83 & 2.260/6.278 \\
+\textit{top-k} 50k & 50.000 & 13,891 $\pm$ 0,006 & 14,340 & 71,99 & 0/10.801 \\
+\textit{splatfacto-big} & 470.962 & 55,551 $\pm$ 0,010 & 56,209 & 18,00 & 2.704/2.704 \\ \hline
 \end{tabularx}
 \legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
-Como fato medido no computador, a poda para 50 mil gaussianas foi a única variante cujo intervalo médio se aproximou do orçamento de 13,889 ms para 72 Hz. Entretanto, somente 49,4\% dos quadros registrados ficaram dentro desse orçamento em média, e o p95 de cada execução excedeu 13,889 ms. Portanto, a taxa derivada de 71,99 quadros/s não demonstrou apresentação sustentada a 72 Hz no headset. Na inspeção das capturas estéreo, a cadeira permaneceu reconhecível, enquanto fragmentação e perda de detalhe no piso e no fundo foram mais aparentes com a poda; a variante \textit{splatfacto-big} aparentou maior continuidade visual que as podas, porém obteve o maior tempo de quadro.
+Como fato medido no computador, a poda para 50 mil gaussianas foi a única variante cujo intervalo médio se aproximou de um período de 72 Hz (13,889 ms). Em 10.801 intervalos da janela interna, nenhum alcançou dois períodos (27,778 ms); um alcançou 1,5 período. A comparação com o limiar de 13,889 ms não foi usada como critério de quadros perdidos, pois pequenas oscilações em torno do período de sincronização dividem os intervalos entre os dois lados do limiar. A contagem da tabela descreve apenas intervalos da aplicação, não quadros apresentados ou reprojetados no visor. Na inspeção das capturas estéreo, a cadeira permaneceu reconhecível, enquanto fragmentação e perda de detalhe no piso e no fundo foram mais aparentes com a poda; a variante \textit{splatfacto-big} aparentou maior continuidade visual que as podas, porém obteve o maior tempo de quadro.
 
 Esses dados não mediram o desempenho do Quest: os tempos e os contadores de processo pertenceram ao computador que renderizou a aplicação, e o caminho incluiu codificação, transmissão e decodificação de vídeo. Também não houve CSV novo do OVR Metrics nas sessões por Link. Assim, a contingência demonstrou o comportamento da representação em hardware de desktop e auxiliou o diagnóstico do compromisso entre custo e qualidade, mas não alterou a conclusão da avaliação nativa no Meta Quest 3S.
 
@@ -266,7 +270,7 @@ As médias de memória foram obtidas das amostras disponíveis durante a coleta 
 \legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
-A redução do número de gaussianas foi acompanhada por menores tempos médios de GPU nas três variantes principais. Entretanto, os contadores de memória do processo não acompanharam proporcionalmente a redução do PLY. Os dados disponíveis não isolaram a contribuição do modelo, dos recursos da Unity e dos demais recursos gráficos; por isso, não permitiram atribuir todo o uso de memória às gaussianas.
+A redução do número de gaussianas foi acompanhada por menores tempos médios de GPU nas três variantes principais. A diferença entre os tempos de GPU e os intervalos da aplicação foi de aproximadamente 0,29 ms na \textit{baseline}, 7,49 ms na 100k, 3,31 ms na 50k e 16,91 ms na \textit{splatfacto-big}. Esses valores indicam que o custo medido de GPU não explica sozinho todos os intervalos; não identificam, sem perfilamento, a parcela de CPU, ordenação, sincronização ou transmissão. A dependência do renderizador UnitySplats, incluindo a importação Spark e a ordenação configurada a cada quadro, limita a generalização a outros renderizadores \cite{unitySplatsGithub}. Os contadores de memória do processo não acompanharam proporcionalmente a redução do PLY. Eles não isolaram a contribuição do modelo, dos recursos da Unity e dos demais recursos gráficos; por isso, não permitiram atribuir todo o uso de memória às gaussianas.
 
 \subsubsection{Vistas orbitais pareadas no PCVR}
 
@@ -296,7 +300,7 @@ As quatro órbitas PCVR concluíram 144 de 144 pontos de vista cada uma. Os alvo
 
 Nas duas vistas, a cadeira permaneceu reconhecível. As podas revelaram fragmentação mais evidente no piso e nas áreas laterais; a \textit{splatfacto-big} conservou mais continuidade visual relativa, embora ainda exibisse irregularidades em superfícies distantes. Os intervalos das órbitas incluíram a espera por marcador, captura e confirmação via ADB; por isso, não foram agregados às séries estacionárias nem convertidos em FPS de movimento natural.
 
-Para medir a similaridade entre as rotas, foram usadas as 12 poses de 0 a 330 graus, espaçadas em 30 graus. Os alvos de câmera coincidiram entre as duas rotas em cada índice. Em cada captura estéreo de 3664$\times$1920 pixels, aplicou-se o mesmo recorte central de 1200$\times$1200 pixels a cada olho e redução para 512$\times$512 pixels. As imagens foram comparadas em RGB de oito bits, sem ajuste de cor, máscara adicional ou registro geométrico. PSNR, SSIM e LPIPS foram calculados entre as capturas nativa e PCVR de cada olho; a média dos dois olhos produziu o valor por pose. A Tabela \ref{tab:similaridade_quest_pcvr} apresentou a média e o desvio-padrão amostral entre as 12 poses.
+Para medir a similaridade entre as rotas, foram usadas as 12 poses de 0 a 330 graus, espaçadas em 30 graus. Os alvos de câmera coincidiram entre as duas rotas em cada índice. Em cada captura estéreo de 3664$\times$1920 pixels, aplicou-se o mesmo recorte central de 1200$\times$1200 pixels a cada olho e redução para 512$\times$512 pixels. As imagens foram comparadas em RGB de oito bits, sem ajuste de cor, máscara adicional ou registro geométrico. PSNR, SSIM e LPIPS foram calculados entre as capturas nativa e PCVR de cada olho; a média dos dois olhos produziu o valor por pose. A Tabela \ref{tab:similaridade_quest_pcvr} apresenta a média e o desvio-padrão amostral entre as 12 poses.
 
 \begin{table}[H]
 \centering
@@ -356,9 +360,9 @@ A Tabela \ref{tab:comparacao_nativo_pcvr} e as Figuras \ref{fig:comparacao_tempo
 
 Na \textit{baseline}, a taxa derivada passou de 22,20 quadros/s na execução nativa para 34,59 quadros/s no PCVR. Para a poda 100k, os valores foram 38,02 e 41,83 quadros/s; para a poda 50k, 58,37 e 71,99 quadros/s. A variante de maior capacidade passou de 15,24 para 18,00 quadros/s. Embora o PCVR tenha apresentado menores intervalos médios em todas as configurações, a ordenação das variantes por custo permaneceu a mesma: a poda 50k foi a mais rápida e a configuração de maior capacidade foi a mais lenta.
 
-A Figura \ref{fig:comparacao_tempo_pcvr} evidenciou que a diferença absoluta de tempo de quadro não foi uniforme: 16,143 ms na \textit{baseline}, 2,392 ms na poda 100k, 3,242 ms na 50k e 10,069 ms na variante de maior capacidade. O gráfico de taxas derivou desses mesmos intervalos e não representou uma medição independente.
+A Figura \ref{fig:comparacao_tempo_pcvr} evidencia que a diferença absoluta de tempo de quadro não foi uniforme: 16,143 ms na \textit{baseline}, 2,392 ms na poda 100k, 3,242 ms na 50k e 10,069 ms na variante de maior capacidade. O gráfico de taxas derivou desses mesmos intervalos e não representou uma medição independente.
 
-O resultado médio de 71,99 quadros/s da poda 50k foi interpretado considerando a atualização de 72 Hz nessas sessões. O p95 médio de 14,340 ms ultrapassou o orçamento de 13,889 ms, assim como o p95 individual de todas as cinco execuções. Apenas 49,4\% dos intervalos da aplicação ficaram dentro do orçamento, em média. Portanto, a proximidade da média com a atualização do visor não demonstrou regularidade de todos os quadros.
+O intervalo médio de 13,891 ms da poda 50k ficou próximo ao período de 72 Hz; seu p95 médio foi 14,340 ms. A análise dos 10.801 intervalos das cinco execuções não encontrou valor igual ou maior que dois períodos. Isso é compatível com uma aplicação próxima do limite de sincronização, mas não demonstra quantos quadros o compositor entregou ou reprojetou ao visor no PCVR.
 
 A comparação foi descritiva: as duas rotas tiveram cinco execuções por variante, mas não constituíram pares executados simultaneamente nem sob o mesmo sistema operacional e API gráfica. As diferenças também envolveram hardware e transmissão. Assim, os percentuais apresentados expressaram diferenças entre as condições observadas, sem isolar um efeito causal da GPU ou do \textit{streaming}. A renderização no computador não eliminou a perda de fidelidade das representações podadas nem estabeleceu a adequação da execução nativa no headset.
 
@@ -370,8 +374,10 @@ Na avaliação offline pareada das 13 imagens retidas, o Splatfacto superou o Ne
 
 As variantes revelaram o compromisso central deste estudo. A redução da \textit{baseline} de 195.760 para 50.000 gaussianas diminuiu o PLY de 48,55 para 12,40 MB e o intervalo médio nativo de 45,053 para 17,133 ms, mas reduziu o PSNR offline de 32,989 para 17,514 dB e tornou mais evidente a fragmentação do piso, do fundo e de contornos. A poda 100k ocupou uma posição intermediária em qualidade e tempo de quadro. A \textit{splatfacto-big} apresentou o menor LPIPS offline e melhor continuidade relativa em partes das capturas, ao custo do maior PLY e dos maiores tempos de quadro nas duas rotas. O contador de GPU física atribuído à aplicação no Quest caiu apenas de 402,11 para 394,06 MB entre a \textit{baseline} e a 50k, embora o arquivo PLY tenha ficado aproximadamente quatro vezes menor. Nenhuma variante alcançou o orçamento médio de 13,89 ms correspondente à atualização de aproximadamente 72 Hz reportada nas sessões nativas. Assim, o protótipo comprovou a execução \textit{standalone}, mas as configurações avaliadas não conciliaram a qualidade da \textit{baseline} com o desempenho necessário para essa taxa de atualização.
 
-Na rota PCVR, os intervalos médios foram menores que os nativos para as quatro variantes, mantendo a mesma ordenação de custo. Mesmo a poda 50k, com 71,99 quadros/s derivados, teve p95 de 14,340 ms e apenas 49,4\% dos intervalos dentro do orçamento de 72 Hz. A cena foi renderizada no computador e transmitida ao Quest, de modo que esses valores não demonstraram desempenho \textit{standalone}. Nas 12 poses orbitais comparadas, a poda 100k apresentou a maior similaridade média entre as capturas nativas e PCVR, e a 50k, a menor.
+Na rota PCVR, os intervalos médios foram menores que os nativos para as quatro variantes, mantendo a mesma ordenação de custo. A poda 50k registrou 71,99 quadros/s derivados e p95 de 14,340 ms; nenhum de seus 10.801 intervalos da aplicação chegou a dois períodos de 72 Hz, sem que isso mensure a entrega ao visor. A cena foi renderizada no computador e transmitida ao Quest, de modo que esses valores não demonstraram desempenho \textit{standalone}. Nas 12 poses orbitais comparadas, a poda 100k apresentou a maior similaridade média entre as capturas nativas e PCVR, e a 50k, a menor.
 
-Como continuidade, o protocolo pode ser repetido em cenas com diferentes geometrias, texturas e coberturas de imagens, incluindo uma coleta RGB e estimativa de poses completas, para verificar a generalização do fluxo. Para buscar um compromisso melhor entre fidelidade e desempenho, convém avaliar podas orientadas à contribuição visual e reotimização após a redução, sempre preservando a mesma divisão de teste e medindo qualidade offline, tamanho, memória e tempo de quadro nativo. 
+As inferências são limitadas pela cena única e pela distribuição de suas vistas: as 13 imagens retidas têm correlação espacial e foram reutilizadas na validação e no teste, de modo que os resultados não estimam desempenho em cenas novas nem em um teste intocado. A falta de imagens para parte das poses disponíveis impede verificar a qualidade em toda a cobertura angular do arquivo de câmeras. A pose fixa da série principal reduz a variação de medição, mas não mede o custo de mudanças rápidas de vista, fluidez durante movimento de cabeça ou conforto. As órbitas contêm pausas para captura e apenas uma execução por variante, logo não representam movimento natural nem uma série estatística de estabilidade.
+
+Como continuidade, o protocolo pode ser repetido em cenas com diferentes geometrias, texturas e coberturas de imagens, incluindo uma coleta RGB e estimativa de poses completas, para verificar a generalização do fluxo. Para buscar um compromisso melhor entre fidelidade e desempenho, convém avaliar podas orientadas à contribuição visual, reotimização após a redução e diminuição do grau dos harmônicos esféricos, sempre preservando a mesma divisão de teste e medindo qualidade offline, tamanho, memória e tempo de quadro nativo.
 
 Na Unity, o próximo passo é localizar com o \textit{Profiler} e ferramentas de GPU o custo da ordenação, dos \textit{draw calls} e da renderização estereoscópica do UnitySplats; conforme o gargalo identificado, podem ser testados descarte de gaussianas fora do campo de visão, níveis de detalhe, atualização menos frequente da ordenação e ajustes de resolução ou renderização foveada quando compatíveis com o projeto. Cada mudança precisa ser avaliada no Quest com a mesma cena e poses, pois uma redução de tempo pode introduzir artefatos visuais. Por fim, medições durante movimentos de cabeça controlados, com distribuição dos tempos de quadro, quadros perdidos e observação binocular, permitiriam avaliar regularidade e conforto além da condição estacionária.

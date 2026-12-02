@@ -74,9 +74,9 @@ T_i &= \exp\left(-\sum_{j=1}^{i-1}\sigma_j \delta_j\right).
 
 Na Equação \ref{eq:nerf_renderizacao_volumetrica}, $\hat{C}(\mathbf{r})$ representa a cor sintetizada para o raio $\mathbf{r}$, $\sigma_i$ é a densidade da amostra, $\mathbf{c}_i$ é sua cor, $\delta_i$ é a distância entre amostras e $T_i$ representa a transmitância acumulada até a amostra $i$.
 
-O NeRF é adequado como referência de fidelidade visual, pois tende a preservar aparência, dependência de vista e consistência multivista em cenas estáticas. Ao mesmo tempo, sua renderização depende de amostragem volumétrica e múltiplas consultas por pixel, o que aumenta o custo de execução em alta resolução, renderização estereoscópica e movimentos contínuos de câmera \cite{mildenhall2020,xu2023}.
+O NeRF pode sintetizar novas vistas com aparência e dependência de direção em cenas estáticas, mas a qualidade efetiva depende dos dados e da configuração de treinamento. Sua renderização depende de amostragem volumétrica e múltiplas consultas por pixel, o que aumenta o custo de execução em alta resolução, renderização estereoscópica e movimentos contínuos de câmera \cite{mildenhall2020,xu2023}.
 
-Variantes como Instant-NGP reduziram de forma significativa o tempo de treinamento por meio de codificações espaciais mais eficientes \cite{muller2022}. Ainda assim, para a visualização imersiva em VR \textit{standalone}, o custo de inferência, a latência e a exigência de hardware limitam o uso direto de representações implícitas. Neste trabalho, o NeRF serve como referência de fidelidade visual para a comparação com 3D-GS, sem constituir a representação destinada à execução no headset.
+Variantes como Instant-NGP reduziram de forma significativa o tempo de treinamento por meio de codificações espaciais mais eficientes \cite{muller2022}. Ainda assim, para a visualização imersiva em VR \textit{standalone}, o custo de inferência, a latência e a exigência de hardware limitam o uso direto de representações implícitas. Neste trabalho, o NeRF funciona como comparador offline sob a configuração treinada, sem constituir a representação destinada à execução no headset.
 
 \section{3D Gaussian Splatting}
 
@@ -170,7 +170,7 @@ Essas restrições motivam avaliar a representação 3D-GS no dispositivo-alvo, 
 
 \section{NeRF e 3D-GS como Representações Complementares}
 
-Neste trabalho, a complementaridade é metodológica: NeRF e 3D-GS podem ser treinados separadamente sobre as mesmas imagens e poses, com o primeiro como referência de fidelidade visual e o segundo como representação para visualização interativa. Essa organização permite comparar os modelos sem pressupor a conversão direta de NeRF em 3D-GS. A Figura \ref{fig:nerf_vs_3dgs} ilustra as duas formas de sintetizar novas vistas \cite{mildenhall2020,kerbl2023,chen2024survey3dgs}.
+Neste trabalho, a complementaridade é metodológica: NeRF e 3D-GS foram treinados separadamente sobre as mesmas imagens e poses, com o primeiro como comparador offline e o segundo como representação para visualização interativa. Essa organização permite comparar os modelos sem pressupor a conversão direta de NeRF em 3D-GS. A Figura \ref{fig:nerf_vs_3dgs} ilustra as duas formas de sintetizar novas vistas \cite{mildenhall2020,kerbl2023,chen2024survey3dgs}.
 
 \begin{figure}[H]
     \centering

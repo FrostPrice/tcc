@@ -12,7 +12,7 @@ O projeto previu o NeRF como referência inicial para reconstrução de cenas es
 
 A entrada prevista da solução consistia em imagens RGB de uma cena real estática, com sobreposição suficiente entre pontos de vista. Esse conjunto permitiria estimar poses de câmera, organizar os dados de treinamento e produzir uma reconstrução inicial. Imagens com baixa cobertura, variação brusca de iluminação ou movimento poderiam introduzir inconsistências no NeRF e no 3D-GS.
 
-A etapa baseada em NeRF foi concebida como referência de qualidade visual para a síntese de novas vistas. Em seguida, previa-se reconstruir a mesma cena como 3D-GS, mais aderente a estratégias de rasterização e renderização em tempo real.
+A etapa baseada em NeRF foi concebida como referência para a síntese de novas vistas. A cena também seria reconstruída como 3D-GS, mais aderente à renderização interativa. No estudo de caso, os dois modelos foram treinados independentemente; o NeRF foi apenas um comparador offline, sem conversão para 3D-GS.
 
 Após essa etapa, previa-se integrar o modelo 3D-GS a um protótipo mínimo em Unity, com suporte a VR. O protótipo deveria carregar a cena, permitir sua visualização imersiva e coletar evidências de desempenho, estabilidade e limitações técnicas; as métricas de qualidade de imagem seriam obtidas separadamente na avaliação offline.
 
@@ -20,11 +20,11 @@ Os principais artefatos previstos eram o conjunto de imagens organizado por cena
 
 \subsection{Etapas do pipeline proposto}
 
-A solução proposta foi organizada em seis etapas sequenciais, desde a obtenção das imagens até a análise experimental em VR \textit{standalone}. A Figura \ref{fig:pipeline_geral_projeto} registrou a ordem prevista para transformar os dados de entrada em uma experiência imersiva avaliável.
+A solução proposta foi organizada em seis etapas, desde a obtenção das imagens até a análise experimental em VR \textit{standalone}. A Figura \ref{fig:pipeline_geral_projeto} apresenta o fluxo revisado do estudo de caso; os treinamentos NeRF e 3D-GS partem dos mesmos dados, sem conversão entre si.
 
 \begin{figure}[H]
 \centering
-\caption{Visão geral do pipeline proposto.}
+\caption{Visão geral do fluxo avaliado no estudo de caso.}
 \label{fig:pipeline_geral_projeto}
 
 \resizebox{0.96\textwidth}{!}{%
@@ -50,29 +50,31 @@ A solução proposta foi organizada em seis etapas sequenciais, desde a obtenç�
     seta/.style={-{Latex[length=2.3mm]}, thick}
 ]
 
-\node[numero] (n1) at (-0.75,0) {1};
-\node[etapa, right=0.15cm of n1] (captura) {Captura de imagens RGB};
+\node[etapa] (captura) at (0,0) {Imagens RGB e poses disponíveis};
+\node[numero, left=0.15cm of captura] {1};
 
-\node[numero] (n2) at (1.45,-1.45) {2};
-\node[etapa, right=0.15cm of n2] (prep) {Pré-processamento e organização dos dados};
+\node[etapa] (prep) at (0,-1.65) {Pré-processamento e organização dos dados};
+\node[numero, left=0.15cm of prep] {2};
 
-\node[numero] (n3) at (3.65,-2.9) {3};
-\node[etapa, right=0.15cm of n3] (nerf) {Treinamento do modelo NeRF};
+\node[etapa] (nerf) at (-3.15,-3.35) {Treinamento NeRF: comparador offline};
+\node[numero, left=0.15cm of nerf] {3};
 
-\node[numero] (n4) at (5.85,-4.35) {4};
-\node[etapa, right=0.15cm of n4] (gs) {Conversão e otimização para 3D-GS};
+\node[etapa] (gs) at (3.15,-3.35) {Treinamento e variantes 3D-GS};
+\node[numero, left=0.15cm of gs] {4};
 
-\node[numero] (n5) at (8.05,-5.8) {5};
-\node[etapa, right=0.15cm of n5] (unity) {Integração em Unity};
+\node[etapa, dashed] (offline) at (-3.15,-5.05) {Avaliação visual offline};
+\node[etapa] (unity) at (3.15,-5.05) {Integração em Unity};
+\node[numero, left=0.15cm of unity] {5};
 
-\node[numero] (n6) at (10.25,-7.25) {6};
-\node[etapa, right=0.15cm of n6] (quest) {Execução e avaliação em VR};
+\node[etapa] (quest) at (3.15,-6.75) {Execução e avaliação em VR};
+\node[numero, left=0.15cm of quest] {6};
 
-\draw[seta] (captura) -- (prep);
-\draw[seta] (prep) -- (nerf);
-\draw[seta] (nerf) -- (gs);
-\draw[seta] (gs) -- (unity);
-\draw[seta] (unity) -- (quest);
+\draw[seta] (captura.south) -- (prep.north);
+\draw[seta] (prep.south) -- (nerf.north);
+\draw[seta] (prep.south) -- (gs.north);
+\draw[seta] (nerf.south) -- (offline.north);
+\draw[seta] (gs.south) -- (unity.north);
+\draw[seta] (unity.south) -- (quest.north);
 
 \end{tikzpicture}
 }
@@ -80,7 +82,7 @@ A solução proposta foi organizada em seis etapas sequenciais, desde a obtenç�
 \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-A Etapa 1 delimita a cena e produz as imagens RGB. A Etapa 2 organiza os dados e estima ou incorpora poses de câmera. A Etapa 3 treina o modelo NeRF. A Etapa 4 converte ou reconstrói a cena em 3D-GS. A Etapa 5 integra a representação à Unity, e a Etapa 6 avalia a execução em VR.
+A Etapa 1 seleciona imagens RGB e poses disponíveis. A Etapa 2 organiza os dados. As Etapas 3 e 4 treinam separadamente o NeRF comparador e o 3D-GS. O ramo NeRF segue apenas para a avaliação offline. A Etapa 5 integra o 3D-GS à Unity, e a Etapa 6 avalia sua execução em VR.
 
 \subsection{Arquitetura da solução}
 
@@ -115,12 +117,12 @@ A arquitetura da solução separa as responsabilidades do projeto para facilitar
 
 \node[camada, below=of dados] (reconstrucao) {
     \textbf{Camada de reconstrução}\\
-    Pré-processamento, estimativa de poses e treinamento NeRF
+    Organização de dados e treinamentos independentes NeRF e 3D-GS
 };
 
 \node[camada, below=of reconstrucao] (representacao) {
     \textbf{Camada de representação}\\
-    Conversão, poda, ajuste de gaussianas e preparação do modelo 3D-GS
+    Exportação, poda e preparação do modelo 3D-GS
 };
 
 \node[camada, below=of representacao] (integracao) {
@@ -144,9 +146,9 @@ A arquitetura da solução separa as responsabilidades do projeto para facilitar
 \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-A camada de dados foi concebida para concentrar imagens, poses e metadados. A de reconstrução foi planejada para gerar a representação neural inicial; a de representação, para preparar o modelo 3D-GS; a de integração, para adaptá-lo ao ambiente VR; e a de avaliação, para registrar evidências quantitativas e qualitativas.
+A camada de dados concentra imagens, poses e metadados. A de reconstrução compreende os dois treinamentos independentes; a de representação prepara o modelo 3D-GS; a de integração adapta somente este modelo ao ambiente VR; e a de avaliação registra evidências quantitativas e qualitativas.
 
-O Quadro \ref{qua:cenarios_desenvolvimento} explicitou os cenários de desenvolvimento e avaliação considerados no projeto. Essa separação foi necessária para distinguir o cenário-alvo, as contingências técnicas e as referências auxiliares de comparação.
+O Quadro \ref{qua:cenarios_desenvolvimento} explicita os cenários de desenvolvimento e avaliação considerados no projeto. Essa separação foi necessária para distinguir o cenário-alvo, as contingências técnicas e as referências auxiliares de comparação.
 
 \begin{quadro}[H]
 \centering
@@ -194,23 +196,13 @@ Para dados capturados pelo projeto, previu-se uma triagem de fotografias tremida
 
 Em seguida, previa-se estimar ou incorporar as poses de câmera necessárias ao treinamento, utilizando ferramentas de \textit{Structure-from-Motion} (SfM), como o COLMAP, quando aplicáveis. O plano previa preservar os arquivos de poses, registros e configurações, pois erros nessa fase poderiam se propagar para o NeRF e para o 3D-GS. No conjunto \textit{poster}, as poses foram incorporadas do material já processado; não se executou novamente o COLMAP.
 
-A Figura \ref{fig:preprocessamento_colmap} exemplificou a etapa de pré-processamento baseada em SfM, na qual imagens são associadas a poses de câmera e a uma reconstrução esparsa inicial da cena. Esse resultado intermediário foi previsto como base para organizar os dados antes do treinamento das representações neurais ou gaussianas.
-
-\begin{figure}[H]
-    \centering
-    \caption{Exemplo de reconstrução esparsa e estimativa de poses de câmera em um fluxo de SfM incremental.}
-    \label{fig:preprocessamento_colmap}
-    \fbox{\includegraphics[width=0.96\textwidth]{figuras/projeto/preprocessamento_colmap.png}}
-    \legend{Fonte: Adaptado da documentação oficial do COLMAP \cite{colmapDocs}.}
-\end{figure}
-
 \subsubsection{Treinamento do modelo NeRF}
 
-A terceira etapa consiste no treinamento de um modelo NeRF para cada cena selecionada, estabelecendo uma linha de base de qualidade visual antes da conversão para uma representação explícita.
+A terceira etapa consistiu no treinamento do modelo NeRF da cena selecionada para comparação offline. Esse modelo não foi convertido para uma representação explícita.
 
 O treinamento foi planejado com ferramentas como Nerfstudio ou Instant-NGP, conforme a disponibilidade computacional e a compatibilidade com os dados. Previu-se registrar quantidade de imagens, resolução, duração, hardware, número de iterações e qualidade visual. Na implementação, a ferramenta efetivamente utilizada foi o Nerfstudio.
 
-A Figura \ref{fig:viewer_nerfstudio} apresentou um exemplo de ambiente de visualização utilizado em fluxos com Nerfstudio. Esse tipo de interface foi considerado útil para a inspeção qualitativa do modelo durante o desenvolvimento, permitindo observar a cena reconstruída, a trajetória de câmeras e possíveis inconsistências antes da etapa de otimização.
+A Figura \ref{fig:viewer_nerfstudio} apresenta um exemplo de ambiente de visualização utilizado em fluxos com Nerfstudio. Esse tipo de interface foi considerado útil para a inspeção qualitativa do modelo durante o desenvolvimento, permitindo observar a cena reconstruída, a trajetória de câmeras e possíveis inconsistências antes da etapa de otimização.
 
 \begin{figure}[H]
     \centering
@@ -222,7 +214,7 @@ A Figura \ref{fig:viewer_nerfstudio} apresentou um exemplo de ambiente de visual
 
 O resultado esperado era um modelo capaz de sintetizar novas vistas com fidelidade suficiente para servir de referência visual à avaliação do 3D-GS.
 
-\subsubsection{Conversão e otimização para 3D-GS}
+\subsubsection{Reconstrução e variantes 3D-GS}
 
 A quarta etapa foi planejada como reconstrução da mesma cena em 3D Gaussian Splatting, buscando um conjunto de gaussianas que representasse geometria e aparência de forma explícita. Previu-se utilizar ferramentas consolidadas, pois o objetivo não era desenvolver um reconstrutor próprio, mas avaliar a adequação da representação gerada à VR \textit{standalone}.
 
@@ -338,7 +330,7 @@ A avaliação experimental foi planejada para considerar qualidade visual, desem
 
 O desempenho seria avaliado durante a execução em VR por tempo médio de quadro, taxa derivada de quadros, estabilidade estacionária, taxa de atualização configurada e contadores disponíveis de memória. O protocolo adotou 90 FPS como referência desejável para execução \textit{standalone}; taxas inferiores seriam analisadas como limitação, e 30 FPS não seriam tratados como resultado satisfatório. Também se previu registrar falhas, artefatos perceptíveis e sinais de estranhamento.
 
-A avaliação foi planejada com poses de teste previamente definidas e versões NeRF e 3D-GS da mesma cena. A Figura \ref{fig:fluxo_avaliacao_projeto} registrou a separação prevista entre análise offline de qualidade visual, execução em VR e observação perceptual. No estudo de caso, a avaliação offline foi realizada com imagens retidas, enquanto o headset forneceu tempos e capturas próprios.
+A avaliação foi planejada com poses de teste previamente definidas e versões NeRF e 3D-GS da mesma cena. A Figura \ref{fig:fluxo_avaliacao_projeto} registra a separação prevista entre análise offline de qualidade visual, execução em VR e observação perceptual. No estudo de caso, a avaliação offline foi realizada com imagens retidas, enquanto o headset forneceu tempos e capturas próprios.
 
 \begin{figure}[H]
 \centering
@@ -391,7 +383,7 @@ A avaliação foi planejada com poses de teste previamente definidas e versões 
 
 O fluxo de avaliação separou a análise das imagens renderizadas da análise prática da execução em VR, pois um modelo poderia preservar boa fidelidade visual e ainda assim não apresentar desempenho, estabilidade ou conforto perceptual suficientes para uso imersivo.
 
-As métricas foram organizadas em quatro grupos: qualidade visual, desempenho, estabilidade e percepção qualitativa. O Quadro \ref{qua:metricas_avaliacao} registrou as métricas consideradas e sua finalidade no protocolo experimental.
+As métricas foram organizadas em quatro grupos: qualidade visual, desempenho, estabilidade e percepção qualitativa. O Quadro \ref{qua:metricas_avaliacao} registra as métricas consideradas e sua finalidade no protocolo experimental.
 
 \begin{quadro}[H]
 \centering
