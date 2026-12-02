@@ -18,18 +18,17 @@ Esta seção registra o objetivo geral e os objetivos específicos que orientara
 
 \subsection{Objetivo Geral}
 
-Caracterizar a adequação prática e os limites de um \textit{pipeline} que articula NeRF e \textit{3D Gaussian Splatting} para reconstrução e visualização de cenas 3D estáticas em VR \textit{standalone} no Meta Quest 3S, considerando quatro dimensões principais: fidelidade visual, desempenho em VR, uso de memória e complexidade do modelo, e integração prática com Unity.
+Caracterizar, em um estudo de caso com a cena estática \textit{poster}, os compromissos entre qualidade visual, complexidade das representações 3D-GS e desempenho de um protótipo Unity executado nativamente no Meta Quest 3S, utilizando o NeRF como referência de comparação offline e registrando os limites da execução em VR \textit{standalone}.
 
 \subsection{Objetivos Específicos}
 
 \begin{itemize}
-    \item Identificar requisitos e restrições para o uso de cenas estáticas reconstruídas em VR \textit{standalone} no Meta Quest 3S;
-    \item Analisar a adequação de imagens RGB de cenas estáticas como base para reconstrução multivista e visualização imersiva;
-    \item Comparar o papel do NeRF como referência de fidelidade visual com o 3D-GS como representação orientada à renderização interativa;
-    \item Caracterizar a relação entre qualidade visual, número de gaussianas, tamanho do modelo, uso de memória e custo de renderização;
-    \item Analisar a adequação da Unity como ambiente de integração para um protótipo mínimo de visualização em VR \textit{standalone};
-    \item Avaliar qualidade visual, desempenho, estabilidade e percepção qualitativa de artefatos durante a visualização imersiva;
-    \item Identificar limitações técnicas e oportunidades de trabalhos futuros, incluindo a possibilidade de evolução para uma ferramenta completa de captura, conversão e integração.
+    \item Treinar Nerfacto e Splatfacto separadamente com as imagens e poses disponíveis da cena \textit{poster}, mantendo uma divisão fixa de treino e teste;
+    \item Comparar a qualidade offline dos dois modelos nas mesmas vistas retidas, por PSNR, SSIM e LPIPS;
+    \item Produzir e avaliar variantes 3D-GS com diferentes contagens de gaussianas, registrando qualidade offline, tamanho do arquivo e parâmetros de geração;
+    \item Integrar as variantes 3D-GS a um protótipo mínimo em Unity e registrar as decisões técnicas da rota até a execução nativa no Meta Quest 3S;
+    \item Medir tempos de quadro, contadores disponíveis de GPU e memória e estabilidade em séries estacionárias no Quest, além de documentar artefatos em poses orbitais controladas;
+    \item Comparar, como condição diagnóstica distinta, as execuções nativas e as renderizadas em computador e transmitidas por Meta Horizon Link, delimitando o alcance das medidas e as limitações do estudo de caso.
 \end{itemize}
 
 \section{Metodologia}
