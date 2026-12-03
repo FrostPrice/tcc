@@ -84,7 +84,7 @@ O trabalho \textit{NeRF: Representing Scenes as Neural Radiance Fields for View 
 
 Sua principal contribuição esteve na formulação de uma representação implícita contínua da cena, parametrizada por uma rede neural do tipo \textit{multilayer perceptron} (MLP), que recebia como entrada uma coordenada espacial tridimensional e uma direção de observação e produzia como saída a densidade volumétrica e a cor correspondente naquele ponto. A imagem final era obtida por integração ao longo dos raios emitidos pela câmera, em um processo de renderização volumétrica diferenciável.
 
-A Figura \ref{fig:nerf_esquema} condensou os componentes centrais do método. O modelo não aprendia diretamente uma malha, nuvem de pontos ou textura, mas uma função contínua que associava amostras espaciais a propriedades radiométricas. Essa característica ajudou a explicar a fidelidade visual do NeRF e seu custo computacional: a imagem era composta a partir de múltiplas amostras por raio, o que tornava a inferência onerosa.
+A Figura \ref{fig:nerf_esquema} condensa os componentes centrais do método. O modelo não aprendia diretamente uma malha, nuvem de pontos ou textura, mas uma função contínua que associava amostras espaciais a propriedades radiométricas. Essa característica ajudou a explicar a fidelidade visual do NeRF e seu custo computacional: a imagem era composta a partir de múltiplas amostras por raio, o que tornava a inferência onerosa.
 
 \begin{figure}[H]
     \centering
@@ -102,7 +102,7 @@ Para a presente pesquisa, esse trabalho foi central porque estabeleceu o referen
 
 \citeonline{muller2022} propuseram uma contribuição decisiva para a viabilidade prática das representações neurais ao introduzir uma estratégia de codificação multirresolução baseada em tabelas hash treináveis. Em vez de depositar toda a capacidade representacional em uma MLP relativamente grande, o método distribuiu parte significativa da descrição espacial da cena em uma estrutura hierárquica de características indexadas de forma eficiente, permitindo o uso de redes menores e uma inferência mais rápida.
 
-A Figura \ref{fig:instantngp_encoding} foi relevante porque demonstrou empiricamente a influência da codificação proposta. A comparação mostrou que abordagens sem codificação ou com codificações convencionais tendiam a produzir resultados mais borrados ou a exigir estruturas mais pesadas. Em contrapartida, a tabela hash multirresolução apresentada pelos autores preservou detalhes finos com custo computacional mais favorável. Assim, a imagem sustentou o argumento central do artigo: ganhos de eficiência poderiam ser obtidos pela representação dos dados, e não apenas pelo aumento da capacidade da rede.
+A Figura \ref{fig:instantngp_encoding} ilustra a influência da codificação proposta. A comparação mostrou que abordagens sem codificação ou com codificações convencionais tendiam a produzir resultados mais borrados ou a exigir estruturas mais pesadas. Em contrapartida, a tabela hash multirresolução apresentada pelos autores preservou detalhes finos com custo computacional mais favorável. Assim, a imagem sustentou o argumento central do artigo: ganhos de eficiência poderiam ser obtidos pela representação dos dados, e não apenas pelo aumento da capacidade da rede.
 
 \begin{figure}[H]
     \centering
@@ -132,7 +132,7 @@ A Figura \ref{fig:vrnerf_overview} evidencia o caráter sistêmico da proposta. 
 
 Um dos diferenciais centrais do VR-NeRF foi a preocupação com limitações específicas da realidade virtual. Em vez de tratar o problema apenas como síntese de novas vistas, os autores consideraram exigências como liberdade de exploração espacial, estabilidade visual, alta resolução binocular, preservação de detalhes finos e compatibilidade com renderização interativa. Para isso, o trabalho combinou adaptações na linha do Instant-NGP, como tratamento mais adequado de imagens HDR, mecanismos de \textit{level of detail} e estratégias de renderização multi-GPU.
 
-A Figura \ref{fig:vrnerf_scaling} complementou a discussão ao tornar visível a dependência de infraestrutura robusta para alcançar desempenho compatível com VR. As curvas mostraram que a taxa de quadros cresceu com o número de GPUs, enquanto as linhas de referência explicitaram os patamares almejados. Em termos analíticos, a imagem reforçou uma conclusão importante para a presente pesquisa: o VR-NeRF demonstrou a viabilidade técnica da abordagem implícita, mas essa viabilidade apoiou-se em orçamento computacional elevado.
+A Figura \ref{fig:vrnerf_scaling} complementa a discussão ao tornar visível a dependência de infraestrutura robusta para alcançar desempenho compatível com VR. As curvas mostraram que a taxa de quadros cresceu com o número de GPUs, enquanto as linhas de referência explicitaram os patamares almejados. Em termos analíticos, a imagem reforçou uma conclusão importante para a presente pesquisa: o VR-NeRF demonstrou a viabilidade técnica da abordagem implícita, mas essa viabilidade apoiou-se em orçamento computacional elevado.
 
 \begin{figure}[H]
     \centering
@@ -156,7 +156,7 @@ No escopo desta pesquisa, o trabalho de Kerbl et al. foi decisivo por tornar pla
 
 \citeonline{jin2024} deslocaram a discussão do nível estritamente algorítmico para a integração prática em motor gráfico, ao abordar a renderização 3D Gaussian Splatting no Unreal Engine. Essa mudança de enfoque foi relevante para a presente pesquisa, pois o problema investigado não se encerrou na capacidade de reconstruir ou sintetizar vistas de uma cena, mas se estendeu à implantação dessa representação em um ambiente real de desenvolvimento imersivo.
 
-A Figura \ref{fig:uegs_qualitative} foi pertinente porque evidenciou um tipo de ganho relevante em motores gráficos: preservação de contornos, estruturas finas e detalhes locais que poderiam se degradar quando a representação não estivesse suficientemente integrada ao \textit{pipeline} de renderização. As ampliações em vermelho tornaram a comparação mais objetiva e mostraram que a proposta dos autores se aproximou mais da referência do que a renderização 3D-GS tomada como base. Assim, a figura contribuiu para sustentar o argumento de que a discussão sobre representação de cena precisava ser acompanhada pela discussão sobre implantação em \textit{engine}.
+A Figura \ref{fig:uegs_qualitative} evidencia um tipo de ganho relevante em motores gráficos: preservação de contornos, estruturas finas e detalhes locais que poderiam se degradar quando a representação não estivesse suficientemente integrada ao \textit{pipeline} de renderização. As ampliações em vermelho tornaram a comparação mais objetiva e mostraram que a proposta dos autores se aproximou mais da referência do que a renderização 3D-GS tomada como base. Assim, a figura contribuiu para sustentar o argumento de que a discussão sobre representação de cena precisava ser acompanhada pela discussão sobre implantação em \textit{engine}.
 
 \begin{figure}[H]
     \centering
