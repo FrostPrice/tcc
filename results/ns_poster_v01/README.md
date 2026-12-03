@@ -2,6 +2,8 @@
 
 Este recorte versionado acompanha as tabelas e a análise do TCC. Os arquivos foram copiados de `experiments/results/ns_poster_v01/`, que permanece como arquivo local completo da coleta. Cada caminho mantém o identificador da variante e da execução. `SHA256SUMS.tsv` relaciona o arquivo publicado ao SHA-256 da origem e ao SHA-256 da cópia; diferenças indicam a substituição de caminhos pessoais nos campos de metadados JSON.
 
+As rotinas de poda, avaliação e consolidação usadas no estudo estão descritas em [`scripts/README.md`](../../scripts/README.md). Parte delas requer os artefatos completos mantidos fora do recorte versionado, como indicado nessa documentação.
+
 - `offline/`: métricas Nerfstudio e métricas por imagem das variantes podadas, incluindo a reexecução limpa no Colab.
 - `quest_native/static/`: relatórios brutos da aplicação, CSV do OVR Metrics, metadados de execução e marcadores de pose das 20 execuções da série principal.
 - `pcvr_windows/static/`: relatórios brutos da aplicação, amostras do processo Windows, registros de build e validação das 20 execuções da série principal.
