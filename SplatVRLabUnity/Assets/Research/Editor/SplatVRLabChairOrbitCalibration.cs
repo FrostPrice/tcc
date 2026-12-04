@@ -10,9 +10,8 @@ using UnityEngine.SceneManagement;
 namespace SplatVRLab.Editor
 {
     /// <summary>
-    /// Places and exports a visually confirmed chair pivot. The generated record is
-    /// deliberately separate from the renderer PLY and cannot overwrite an earlier
-    /// calibration. No orbit build is created until this value is verified.
+    /// Exports the operator-confirmed chair pivot to a separate calibration record.
+    /// Existing calibration records are not overwritten.
     /// </summary>
     public static class SplatVRLabChairOrbitCalibration
     {
@@ -144,8 +143,7 @@ namespace SplatVRLab.Editor
                 $"pivot={pivot}; initialRadiusUnityUnits={radius:F4}; pose={record.referencePoseId}");
         }
 
-        // Batch entry point for a candidate already reviewed against saved camera renders.
-        // The explicit coordinates and review notes keep this operation auditable.
+        // Exports coordinates and review notes supplied through environment variables.
         public static void ExportReviewedCandidateFromEnvironment()
         {
             string coordinatesText = Environment.GetEnvironmentVariable(
