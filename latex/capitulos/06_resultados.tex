@@ -1,6 +1,6 @@
 \section{Resultados}
 
-Esta seção reuniu os resultados obtidos no estudo de caso \textit{poster}. As tabelas foram consolidadas a partir de arquivos de evidência e de cinco execuções distintas por variante quando essa série foi indicada.
+Esta seção reúne os resultados obtidos no estudo de caso \textit{poster}. As tabelas foram consolidadas a partir de arquivos de evidência e de cinco execuções distintas por variante quando essa série foi indicada.
 
 \subsection{Disponibilidade dos resultados e do código}
 
@@ -216,7 +216,7 @@ Como contingência distinta da execução \textit{standalone}, foram realizadas 
 
 O computador de avaliação tinha processador AMD Ryzen 7 5700G, GPU NVIDIA GeForce RTX 3060 e Windows 11 Pro de 64 bits. O processador contava com oito núcleos e 16 processadores lógicos. Foram mantidas a cena, as representações e a condição de pose fixa utilizadas na avaliação nativa. No PCVR, o computador renderizou a aplicação, enquanto o Meta Quest 3S recebeu as imagens transmitidas e forneceu o rastreamento. Essa configuração permitiu observar o comportamento das mesmas representações em uma plataforma de processamento distinta.
 
-A Figura \ref{fig:quest_big_captura}, apresentada na seção anterior, mostrou uma captura estéreo da execução nativa diagnóstica da \textit{splatfacto-big}. A Figura \ref{fig:pcvr_big_captura} mostra uma captura estéreo da mesma representação renderizada no computador e transmitida ao Quest, também anterior à série estacionária final. As duas imagens permitiram inspecionar visualmente a cadeira e elementos do fundo em cada rota. Por serem capturas diagnósticas de sessões distintas, não foram usadas no cálculo de similaridade entre rotas. Esse cálculo empregou vistas orbitais correspondentes, apresentadas adiante; a fidelidade em relação ao RGB permaneceu na avaliação offline da Tabela \ref{tab:resultados_offline}.
+A Figura \ref{fig:quest_big_captura}, apresentada na seção anterior, mostra uma captura estéreo da execução nativa diagnóstica da \textit{splatfacto-big}. A Figura \ref{fig:pcvr_big_captura} mostra uma captura estéreo da mesma representação renderizada no computador e transmitida ao Quest, também anterior à série estacionária final. As duas imagens permitem inspecionar visualmente a cadeira e elementos do fundo em cada rota. Por serem capturas diagnósticas de sessões distintas, não foram usadas no cálculo de similaridade entre rotas. Esse cálculo empregou vistas orbitais correspondentes, apresentadas adiante; a fidelidade em relação ao RGB permaneceu na avaliação offline da Tabela \ref{tab:resultados_offline}.
 
 \begin{figure}[H]
 \centering
@@ -247,7 +247,7 @@ Como fato medido no computador, a poda para 50 mil gaussianas foi a única varia
 
 Esses dados não mediram o desempenho do Quest: os tempos e os contadores de processo pertenceram ao computador que renderizou a aplicação, e o caminho incluiu codificação, transmissão e decodificação de vídeo. Também não houve CSV novo do OVR Metrics nas sessões por Link. Assim, a contingência demonstrou o comportamento da representação em hardware de desktop e auxiliou o diagnóstico do compromisso entre custo e qualidade, mas não alterou a conclusão da avaliação nativa no Meta Quest 3S.
 
-A Tabela \ref{tab:recursos_pcvr} complementou os intervalos da aplicação com os tempos de GPU informados pela Unity e os contadores de memória associados ao processo da aplicação no Windows. Para o tempo de GPU, foram calculados a média e o DP das cinco médias por execução, como na Tabela \ref{tab:resultados_pcvr}; o intervalo entre quadros da aplicação, com sua dispersão, foi informado naquela tabela. 
+A Tabela \ref{tab:recursos_pcvr} complementa os intervalos da aplicação com os tempos de GPU informados pela Unity e os contadores de memória associados ao processo da aplicação no Windows. Para o tempo de GPU, foram calculados a média e o DP das cinco médias por execução, como na Tabela \ref{tab:resultados_pcvr}; o intervalo entre quadros da aplicação, com sua dispersão, está informado naquela tabela.
 
 As médias de memória foram obtidas das amostras disponíveis durante a coleta externa, cuja janela podia incluir inicialização e captura visual além da janela interna de medição. O conjunto residente correspondeu ao contador \textit{Working Set}; o uso dedicado de GPU correspondeu ao contador \textit{Dedicated Usage} associado ao processo. Esses contadores não representaram a memória do headset nem incluíram necessariamente todos os processos envolvidos na transmissão.
 
