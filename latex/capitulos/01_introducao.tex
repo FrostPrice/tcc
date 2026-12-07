@@ -24,7 +24,7 @@ Caracterizar, em um estudo de caso com a cena estática \textit{poster}, os comp
 
 \begin{itemize}
     \item Treinar Nerfacto e Splatfacto separadamente com as imagens e poses disponíveis da cena \textit{poster}, mantendo uma divisão fixa de treino e teste;
-    \item Comparar a qualidade offline dos dois modelos nas mesmas vistas retidas, por PSNR, SSIM e LPIPS;
+    \item Comparar os dois modelos nas vistas retidas por PSNR, SSIM e LPIPS;
     \item Produzir e avaliar variantes 3D-GS com diferentes contagens de gaussianas, registrando qualidade offline, tamanho do arquivo e parâmetros de geração;
     \item Integrar as variantes 3D-GS a um protótipo mínimo em Unity e registrar as decisões técnicas da rota até a execução nativa no Meta Quest 3S;
     \item Medir tempos de quadro, contadores disponíveis de GPU e memória e estabilidade em séries estacionárias no Quest, além de documentar artefatos em poses orbitais controladas;
@@ -35,7 +35,7 @@ Caracterizar, em um estudo de caso com a cena estática \textit{poster}, os comp
 
 Esta pesquisa caracterizou-se como aplicada, exploratória, bibliográfica e experimental. O caráter aplicado decorreu da investigação de um fluxo técnico voltado à visualização imersiva de cenas reconstruídas. O caráter exploratório esteve associado à caracterização prática da combinação de NeRF, 3D-GS, Unity e VR \textit{standalone}. A dimensão bibliográfica sustentou a seleção e análise de estudos sobre reconstrução neural, 3D-GS, VR e motores gráficos. A dimensão experimental compreendeu a implementação do \textit{pipeline}, a coleta de métricas e a análise dos resultados obtidos.
 
-A etapa bibliográfica foi conduzida como revisão protocolada, e não como revisão sistemática formal. Foram definidos termos de busca, recorte temporal, critérios de inclusão e exclusão e um quadro comparativo dos estudos selecionados. Essa revisão fundamentou as decisões técnicas e delimitou a lacuna do trabalho, especialmente a diferença entre qualidade de reconstrução, maturidade de ferramentas e adequação da visualização em VR \textit{standalone}.
+A etapa bibliográfica foi uma revisão protocolada, com termos de busca, recorte temporal, critérios de seleção e comparação dos estudos. Ela fundamentou as decisões técnicas e a distinção entre qualidade de reconstrução e adequação da visualização em VR \textit{standalone}.
 
 O desenvolvimento experimental foi organizado em etapas sequenciais. Para o estudo de caso, foi selecionado o conjunto público \textit{poster}, com imagens RGB e poses já disponibilizadas pelo Nerfstudio; não foi realizada uma nova captura ou estimativa de poses. A partir desse conjunto, foi treinado um modelo NeRF para comparação offline, sem gerar a representação 3D-GS nem ser executado no headset. O treinamento direto do Splatfacto evitou introduzir uma etapa própria de conversão, cuja avaliação constituiria outro problema metodológico; a justificativa e o alcance dessa escolha são detalhados na seção de Implementação.
 
@@ -46,3 +46,4 @@ As variáveis observadas incluíram qualidade visual, número de gaussianas, tam
 \section{Estrutura do Trabalho}
 
 O Capítulo 1 reúne a contextualização do problema, os objetivos, a metodologia e a estrutura do texto. O Capítulo 2 apresenta a fundamentação teórica, abordando síntese de novas vistas, reconstrução multivista, NeRF, 3D-GS, restrições da VR \textit{standalone}, métricas de avaliação, plataforma-alvo e motores gráficos. O Capítulo 3 reúne os trabalhos relacionados. O Capítulo 4, Desenvolvimento, organiza-se nas seções Projeto, Implementação e Resultados: a primeira delimita a solução planejada; a segunda registra sua execução, decisões, dificuldades e contingências; e a terceira apresenta as evidências obtidas e sua análise. Por fim, o Capítulo 5 apresenta a conclusão.
+

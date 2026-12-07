@@ -14,7 +14,7 @@ A entrada prevista da solução consistia em imagens RGB de uma cena real estát
 
 A etapa baseada em NeRF foi concebida como referência para a síntese de novas vistas. A cena também seria reconstruída como 3D-GS, mais aderente à renderização interativa. No estudo de caso, os dois modelos foram treinados independentemente; o NeRF foi apenas um comparador offline, sem conversão para 3D-GS.
 
-Após essa etapa, previa-se integrar o modelo 3D-GS a um protótipo mínimo em Unity, com suporte a VR. O protótipo deveria carregar a cena, permitir sua visualização imersiva e coletar evidências de desempenho, estabilidade e limitações técnicas; as métricas de qualidade de imagem seriam obtidas separadamente na avaliação offline.
+Após essa etapa, o plano inicial previa integrar o modelo 3D-GS a um protótipo mínimo em Unreal Engine. No recorte executado, adotou-se Unity; o protótipo carregou a cena para visualização imersiva e coleta de evidências de desempenho, estabilidade e limitações técnicas. As métricas de qualidade de imagem foram obtidas separadamente na avaliação offline.
 
 Os principais artefatos previstos eram o conjunto de imagens organizado por cena, os modelos NeRF treinados, os modelos 3D-GS preparados, o protótipo avaliativo em VR, os registros de configuração, os resultados experimentais e a análise das limitações encontradas.
 
@@ -224,7 +224,7 @@ Caso o modelo 3D-GS se mostrasse visualmente adequado, mas pesado para o Meta Qu
 
 \subsection{Integração em Unity}
 
-O projeto previu desenvolver o protótipo em Unity para importar e renderizar arquivos \texttt{.ply} de 3D-GS. A aplicação deveria utilizar suporte XR e Android/Vulkan, com versões registradas nos artefatos de \textit{build}. Essa composição permitiria avaliar a representação explícita em execução nativa no Meta Quest 3S, com variantes identificadas, poses controladas e coleta de métricas. A execução por desktop e Quest Link foi prevista como contingência distinta, sem substituir a medição no dispositivo \textit{standalone} \cite{metaquest3s2024,qualcommxr2gen2}.
+O plano inicial previa Unreal Engine para o protótipo. A integração executada adotou Unity para importar e renderizar os arquivos \texttt{.ply} de 3D-GS, com suporte XR e Android/Vulkan e versões registradas nos artefatos de \textit{build}. Essa composição permitiu avaliar a representação explícita em execução nativa no Meta Quest 3S, com variantes identificadas, poses controladas e coleta de métricas. A execução por desktop e Quest Link foi uma contingência distinta, sem substituir a medição no dispositivo \textit{standalone} \cite{metaquest3s2024,qualcommxr2gen2}.
 
 O Quadro \ref{qua:decisao_engine} resume a comparação entre alternativas de integração e explicita a decisão adotada.
 
@@ -417,7 +417,7 @@ O Quadro \ref{qua:artefatos_esperados} organizou os artefatos previstos e explic
 
 Dataset de imagens & Conjunto público \textit{poster}, com imagens RGB e poses fornecidas, organizado para treinamento e avaliação. \\ \hline
 
-Modelo NeRF & Representação implícita treinada para cada cena, utilizada como linha de base de qualidade visual. \\ \hline
+Modelo NeRF & Representação implícita treinada para a cena \textit{poster}, utilizada como comparador de qualidade visual offline. \\ \hline
 
 Modelo 3D-GS & Representação treinada diretamente com Splatfacto a partir das imagens e poses fornecidas, com variantes derivadas por poda ou novo treinamento. \\ \hline
 
