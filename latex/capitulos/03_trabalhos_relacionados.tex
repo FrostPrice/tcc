@@ -30,6 +30,8 @@ A revisão foi orientada, portanto, pela seguinte questão de pesquisa:
 \textit{De que maneira os estudos recentes sobre NeRF e 3D Gaussian Splatting enfrentam o compromisso entre qualidade visual, desempenho computacional e adequação ao uso em aplicações de realidade virtual?}
 \end{quote}
 
+Para responder a essa pergunta, a busca delimitou base, período e idioma antes da aplicação dos demais critérios de seleção.
+
 \subsection{Base de busca, recorte temporal e idioma}
 
 Como base principal de busca, foi adotado o Google Scholar, em razão de sua abrangência na indexação de artigos de periódicos, anais de conferências e publicações amplamente reconhecidas na área de Computação Gráfica, Visão Computacional e Realidade Virtual. Tal escolha também se mostrou coerente com a orientação de priorizar estudos consolidados e evitar a dependência de versões preliminares disponibilizadas apenas como \textit{preprints}.
@@ -141,6 +143,8 @@ A Figura \ref{fig:vrnerf_scaling} complementa a discussão ao tornar visível a 
     \fbox{\includegraphics[width=0.72\textwidth]{figuras/xu_2023_fig3.png}}
     \legend{Fonte: \cite{xu2023}.}
 \end{figure}
+
+O desempenho mostrado para o VR-NeRF dependeu de várias GPUs. Essa condição motiva o exame de uma representação explícita que permita renderização interativa sem a mesma infraestrutura.
 
 \subsection{\textit{3D Gaussian Splatting for Real-Time Radiance Field Rendering}}
 
@@ -267,3 +271,5 @@ O Quadro \ref{qua:comparativo_estudos} sintetiza as principais características 
 A comparação do Quadro \ref{qua:comparativo_estudos} mostra uma evolução da ênfase em fidelidade visual e aceleração dos campos neurais para a renderização eficiente, a integração em motores gráficos e a adaptação à VR \cite{mildenhall2020,muller2022,xu2023,kerbl2023,jin2024,tu2025}. Os estudos também diferem quanto à validação: métricas de imagem e desempenho, comparações visuais e observações perceptuais respondem a aspectos distintos do problema. Para avaliar uma aplicação imersiva, essas dimensões precisam ser consideradas em conjunto com as condições de execução.
 
 Essa evolução evidencia uma lacuna entre os avanços técnicos dos métodos e sua articulação em um fluxo aplicado sob restrições de hardware \textit{standalone}. O presente trabalho situa-se nesse contexto ao caracterizar um \textit{pipeline} que combina NeRF como referência visual, 3D-GS como representação interativa, integração em Unity e avaliação no Meta Quest 3S. A análise relaciona qualidade visual, desempenho, estabilidade e implantação prática, em vez de examinar isoladamente uma técnica.
+
+O capítulo seguinte traduz essa delimitação em escolhas de dados, integração e critérios de medição, distinguindo o projeto da implementação efetiva.

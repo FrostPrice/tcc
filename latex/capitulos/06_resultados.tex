@@ -149,6 +149,8 @@ As capturas estéreo da Figura \ref{fig:quest_capturas_estereo} oferecem evidên
 \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
+As capturas em pose fixa mostram diferenças visuais nessa vista, mas não descrevem como cada representação se comporta ao mudar o ponto de observação. As órbitas controladas ampliam essa inspeção.
+
 \subsection{Movimentação orbital controlada na execução nativa}
 
 As quatro trajetórias orbitais nativas constituíram a avaliação de movimentação virtual controlada da cena. Terminaram com 144 de 144 poses confirmadas, abrangendo de 0 a 357,5 graus. Todos os PNGs foram preservados, e os alvos de câmera registrados coincidiram entre as representações em cada índice. A Figura \ref{fig:quest_orbita_0} apresenta a vista de 0 grau e a Figura \ref{fig:quest_orbita_180} a vista oposta, sempre na mesma ordem de variantes. Essa regra de seleção por ângulo, definida antes da interpretação das imagens, permitiu observar mudanças de enquadramento sem escolher apenas vistas visualmente favoráveis.
@@ -196,6 +198,8 @@ A Tabela \ref{tab:diagnostico_orbita_nativa} reúne os intervalos de quadro regi
 \legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
+A Tabela \ref{tab:diagnostico_orbita_nativa} inclui a variante de maior capacidade. Seus registros estacionários e a captura diagnóstica são examinados separadamente a seguir.
+
 \subsection{Variante de maior capacidade}
 
 A variante \textit{splatfacto-big}, com 470.962 gaussianas e 116,80 MB, foi avaliada em cinco execuções estacionárias nativas sob o mesmo \textit{build} do sistema do Quest. A média das médias por execução foi de 65,620 ms, com desvio-padrão amostral de 0,038 ms; a taxa derivada desse intervalo foi de 15,24 quadros/s. As cinco médias individuais permaneceram entre 65,579 e 65,675 ms. O contador OVR apresentou média de 19,51 quadros/s nas cinco coletas.
@@ -209,6 +213,8 @@ Na sessão diagnóstica histórica da \textit{splatfacto-big}, a observação no
 \fbox{\includegraphics[width=0.92\textwidth]{figuras/resultados/quest_splatfacto_big_stereo_v01.png}}
 \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
+
+O custo observado na execução nativa motivou examinar as mesmas representações com renderização no computador. Essa rota oferece uma condição de comparação, sem medir o desempenho \textit{standalone}.
 
 \subsection{Contingência diagnóstica por PCVR}
 
@@ -270,6 +276,8 @@ As médias de memória foram obtidas das amostras disponíveis durante a coleta 
 
 A redução do número de gaussianas foi acompanhada por menores tempos médios de GPU nas três variantes principais. A diferença entre as médias de tempo de GPU e de intervalo da aplicação foi de aproximadamente 0,29 ms na \textit{baseline}, 7,49 ms na 100k, 3,31 ms na 50k e 16,91 ms na \textit{splatfacto-big}. Essa subtração compara contadores distintos, não decompõe o intervalo em etapas e não mede tempo de CPU. Não foi preservada uma captura de perfilamento que separasse ordenação, desenho, sincronização e transmissão. A importação Spark e a ordenação configurada a cada quadro identificam a implementação avaliada, mas não demonstram qual dessas etapas causou o custo observado; a dependência do UnitySplats limita a generalização a outros renderizadores \cite{unitySplatsGithub}. Os contadores de memória do processo não acompanharam proporcionalmente a redução do PLY e não isolaram a contribuição das gaussianas, da Unity e dos demais recursos gráficos.
 
+Os contadores estacionários descrevem custo de execução; as capturas orbitais permitem comparar as imagens produzidas pelas duas rotas nas mesmas poses.
+
 \subsubsection{Vistas orbitais pareadas no PCVR}
 
 As quatro órbitas PCVR concluíram 144 de 144 pontos de vista cada uma. Os alvos de câmera registrados coincidiram com os da órbita \textit{baseline} nos 144 índices; os mesmos índices e ângulos também foram usados nas órbitas nativas. As Figuras \ref{fig:pcvr_orbita_0} e \ref{fig:pcvr_orbita_180} apresentaram, respectivamente, 0 e 180 graus, mantendo a ordem das variantes das Figuras \ref{fig:quest_orbita_0} e \ref{fig:quest_orbita_180}.
@@ -318,6 +326,8 @@ Para medir a similaridade entre as rotas, foram usadas as 12 poses de 0 a 330 gr
 \end{table}
 
 A poda 100k teve as capturas mais semelhantes entre rotas nas três métricas; a 50k teve a menor similaridade média.
+
+Essa similaridade entre imagens não informa o tempo de quadro. A comparação de desempenho entre rotas retoma, portanto, as séries estacionárias.
 
 \subsubsection{Comparação descritiva entre execução nativa e PCVR}
 

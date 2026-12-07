@@ -180,6 +180,8 @@ Neste trabalho, a complementaridade é metodológica: NeRF e 3D-GS foram treinad
     \fonte{Adaptado de \cite{chen2024survey3dgs}.}
 \end{figure}
 
+As duas formas de síntese implicam custos diferentes de processamento e armazenamento. Para avaliar sua aplicação em um headset autônomo, também é necessário considerar os requisitos de atualização e estabilidade da VR.
+
 \section{Restrições da Realidade Virtual Standalone}
 
 A aplicação de síntese de novas vistas em Realidade Virtual (VR) impõe requisitos mais severos que a visualização convencional. A imagem precisa ser gerada de forma estereoscópica, com alta frequência de atualização e baixa latência, preservando conforto visual, presença e continuidade perceptual durante movimentos de cabeça \cite{xu2023,tu2025}. Quedas de quadros, atraso na pose ou inconsistências entre vistas podem comprometer a fluidez da experiência \cite{xu2023,metaquest3s2024}.
@@ -379,3 +381,5 @@ Visualizador desktop + Quest Link & Execução assistida por desktop com exibiç
 \end{quadro}
 
 A partir dessa síntese, observa-se que cada alternativa oferece possibilidades e limitações distintas para a integração de cenas reconstruídas em VR. Engines generalistas fornecem infraestrutura para interação, câmera estereoscópica, empacotamento e integração com XR, mas podem demandar adaptações específicas para suportar representações como 3D Gaussian Splatting. Visualizadores dedicados, por sua vez, podem simplificar a execução de modelos especializados, mas tendem a reduzir a aderência ao cenário de aplicação \textit{standalone} \cite{xu2023,kerbl2023,tu2025,metaquest3s2024}.
+
+Essa distinção entre execução no dispositivo e renderização assistida orienta a leitura dos trabalhos relacionados no capítulo seguinte.

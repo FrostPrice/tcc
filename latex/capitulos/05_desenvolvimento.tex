@@ -85,6 +85,8 @@ A Figura \ref{fig:proveniencia_variantes_implementadas} distingue os treinamento
 \legend{Fonte: Elaborado pelo autor a partir dos manifestos dos experimentos.}
 \end{figure}
 
+Essa proveniência distingue os modelos treinados das variantes obtidas por poda. Para reproduzir a comparação, também é preciso registrar as configurações de cada execução.
+
 \subsection{Configuração e reprodução do experimento}
 \label{sec:configuracao_reproducao}
 
@@ -197,6 +199,8 @@ Como complemento à pose fixa, quatro APKs nativos executaram uma órbita virtua
 \legend{Fonte: Elaborado pelo autor a partir dos registros das execuções.}
 \end{figure}
 
+As séries de pose fixa e as órbitas compuseram a avaliação principal. Os testes preliminares e a rota assistida, descritos a seguir, tiveram funções diagnósticas distintas.
+
 \subsection{Testes preliminares e contingências}
 
 Diagnósticos preliminares de renderização e alinhamento orientaram a configuração final, mas não integraram a série comparativa. Artefatos visuais e limitações de desempenho motivaram o uso da condição \textit{FullPoseOnce} e de repetições sob o mesmo protocolo.
@@ -209,4 +213,4 @@ Na rota PCVR, foram retidas cinco execuções estacionárias por variante, com r
 
 Os manifestos do treinamento, das podas, dos APKs e das execuções permitiram relacionar cada resultado a uma cena, uma representação e uma condição de teste. A consolidação derivada não alterou os dados brutos e distinguiu as séries estacionárias de cinco execuções nas duas rotas das órbitas instrumentadas e dos diagnósticos históricos. Essa distinção impediu que uma observação pontual de maior fidelidade ou uma falha preliminar fosse apresentada como média comparável.
 
-Para verificar a execução integral do procedimento, todas as etapas foram executadas novamente em um ambiente Google Colab limpo, com uma GPU Tesla T4 e 30 mil passos por modelo. As sete etapas de treinamento, avaliação e exportação foram concluídas na primeira tentativa, e o tamanho e a soma de verificação SHA-256 de nove artefatos produzidos foram conferidos. Nessa validação, foram reutilizadas as poses existentes do conjunto \textit{poster}, sem executar uma nova estimativa por COLMAP. Os modelos resultantes foram preservados como evidência de validação operacional, e os modelos originais foram mantidos na comparação experimental.
+Para verificar a execução integral do procedimento, todas as etapas foram executadas novamente em um ambiente Google Colab limpo, com uma GPU Tesla T4 e 30 mil passos por modelo. As sete etapas de treinamento, avaliação e exportação foram concluídas na primeira tentativa, e o tamanho e a soma de verificação SHA-256 de nove artefatos produzidos foram conferidos. Nessa validação, foram reutilizadas as poses existentes do conjunto \textit{poster}, sem executar uma nova estimativa por COLMAP. Os modelos resultantes foram preservados como evidência operacional; os originais sustentaram as comparações apresentadas na seção de Resultados.

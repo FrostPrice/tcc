@@ -172,6 +172,8 @@ Avaliação offline em desktop & Referência de qualidade visual & Facilitaria a
 \legend{Fonte: Elaborado pelo autor.}
 \end{quadro}
 
+Definidos os papéis de cada cenário, o percurso experimental parte das imagens e poses da cena e segue até a representação usada na avaliação imersiva.
+
 \subsubsection{Entrada de imagens RGB e poses}
 
 A proposta inicial previa capturar imagens RGB de uma cena estática e estimar suas poses. No estudo de caso, essa etapa foi substituída pela seleção do conjunto público \textit{poster} do Nerfstudio, que já disponibilizava imagens de diferentes pontos de vista e poses associadas \cite{nerfstudioPosterDataset}.
@@ -187,6 +189,8 @@ A Figura \ref{fig:captura_rgb_poster} apresenta quadros do conjunto \textit{post
     \fbox{\includegraphics[width=0.88\textwidth]{figuras/projeto/captura_rgb_poster.png}}
     \legend{Fonte: Adaptado do dataset \textit{poster} do Nerfstudio \cite{nerfstudioPosterDataset}.}
 \end{figure}
+
+Como as imagens e poses já estavam disponíveis, a preparação concentrou-se em identificar arquivos correspondentes, filtrar registros ausentes e fixar a divisão experimental.
 
 \subsubsection{Pré-processamento e organização dos dados}
 
@@ -399,6 +403,8 @@ Percepção qualitativa & Artefatos e estranhamento & Registrar \textit{floaters
 \legend{Fonte: Elaborado pelo autor.}
 \end{quadro}
 
+Essas medidas definiam quais evidências deveriam acompanhar os modelos e o protótipo. Os artefatos previstos para reunir tais evidências são apresentados a seguir.
+
 \subsection{Resultados esperados}
 
 Ao final do projeto, pretendia-se obter artefatos técnicos e experimentais suficientes para analisar a adequação do \textit{pipeline} ao cenário-alvo: imagens de entrada, modelos NeRF e 3D-GS, protótipo avaliativo em Unity, configurações, medições e limitações.
@@ -430,3 +436,5 @@ Registro de limitações & Documentação dos problemas encontrados, decisões t
 \end{tabularx}
 \legend{Fonte: Elaborado pelo autor.}
 \end{quadro}
+
+Os artefatos do Quadro \ref{qua:artefatos_esperados} registram o alcance previsto para o projeto. A seção seguinte confronta essa previsão com a implementação efetiva, identificando os dados utilizados, as decisões técnicas e os registros que sustentam a avaliação no Quest.
